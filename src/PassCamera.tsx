@@ -63,6 +63,5 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
     <div className="camera-hud"><div><small>HUDDLE BROADCAST</small><b>PASS CAM</b></div><div><small>PLAY {question}/{count}</small><b>{total} YDS</b></div></div>
     {touchdown && <div className="endzone-confetti" aria-hidden="true">{Array.from({length:32},(_,i)=><i key={i} style={{left:`${(i*31)%100}%`,animationDelay:`${i%7*80}ms`,background:['var(--gold)','var(--cyan)','var(--cream)'][i%3]}}/>)}</div>}
     <div className="camera-call" role="status"><small>{touchdown?'PERFECT PLAY / +100 YARDS':landed?(yards?'PASS COMPLETE':'INCOMPLETE'):'SOLO DRIVE / SIDELINE FEED'}</small><strong>{touchdown?'TOUCHDOWN!':landed?`+${yards} YARDS`:'BALL IN FLIGHT'}</strong></div>
-  <div className="camera-team"><small>REPRESENTING</small><strong>YOUR TEAM</strong></div>
- </dialog>,document.body);
+  </dialog>,document.body);
 }
