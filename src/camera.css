@@ -12,8 +12,7 @@
 }
 .pass-camera{--goal:calc(100vw / 12);--player-height:clamp(44px,10dvh,84px)}
 .camera-panorama,.camera-world{inset:0;width:100%;animation:none}
-.camera-panorama{background-size:100% 74%;background-repeat:no-repeat}
-.stadium-fans{position:absolute;inset:auto 0 58%;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none}
+.stadium-fans{position:absolute;inset:auto 0 53%;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none}
 .stadium-fans svg{width:min(2.6vw,2.9dvh);overflow:visible}.fan-arms{transform:translateY(3px) scaleX(.74);transform-origin:center}
 .stadium-fans[data-cheering=true] .fan-arms{transform:none}
 @media(prefers-reduced-motion:no-preference){.stadium-fans[data-cheering=true] svg{animation:stand-cheer 540ms steps(4) var(--delay) 2}.stadium-fans[data-cheering=true] .fan-arms{animation:pump-arms 540ms steps(2) var(--delay) 2}}
