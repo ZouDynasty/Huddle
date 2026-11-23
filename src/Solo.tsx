@@ -1,6 +1,6 @@
 import {useEffect, useState, type FormEvent} from 'react';
 import {PassCamera, FLIGHT_MS} from './PassCamera';
-import {mockPassYards, soloQuestions} from './soloDemo';
+import {scoreAnswer, soloQuestions} from './soloDemo';
 import './solo.css';
 
 function Quarterback(){const sprite=['  BBBB   ',' BBBBBW  ',' BBBSSSS ','   SSS   ',' WBBBW S ',' BBWWBSS ','  B1BB   ','  BBBB   ','  WWWW   ',' WW  WW  ',' BB   BB ','NNN   NNN'];const colors:Record<string,string>={B:'#3166bd',W:'#f6efd7',S:'#d99d69','1':'#fff',N:'#101a2c'};return <svg aria-hidden="true" viewBox="0 0 10 12" shapeRendering="crispEdges">{sprite.flatMap((line,y)=>[...line].map((s,x)=>colors[s]&&<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={colors[s]}/>))}</svg>}
@@ -24,7 +24,7 @@ export function Solo() {
       return ()=>window.clearTimeout(timer);
     }
     if(phase==='landed') {
-      const timer=window.setTimeout(()=>{setAnswer('');setPending(0);setPhase(yardage.length===count?'results':'question')},1800);
+      const timer=window.setTimeout(()=>{setAnswer('');setPending(0);setPhase(yardage.length===count?'results':'question')},pending === 100 ? 3000 : 1800);
       return ()=>window.clearTimeout(timer);
     }
   },[phase,pending,yardage.length,count]);
@@ -32,7 +32,7 @@ export function Solo() {
   function submit(event:FormEvent) {
     event.preventDefault();
     if(phase!=='question'||!answer.trim())return;
-    setPending(mockPassYards(answer));setPhase('flight');
+    setPending(scoreAnswer(answer, questionIndex));setPhase('flight');
   }
   function replay(){setAnswer('');setPending(0);setYardage([]);setPhase('question')}
   return <section className="solo-layout" aria-label="Solo drive">

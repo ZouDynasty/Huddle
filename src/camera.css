@@ -27,4 +27,21 @@
 @keyframes receive{0%,55%{transform:translate(-160%,0)}77%{transform:translate(-45%,0)}86%{transform:translate(-22%,-2.5dvh)}97%,100%{transform:translate(-22%,0)}}
 @keyframes reach{0%,67%,100%{transform:rotate(-24deg)}81%,86%{transform:rotate(28deg)}}
 @keyframes secure-pass{0%{opacity:0}86%,100%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.camera-arc{opacity:0}.camera-receiver{transform:translateX(-22%)}.held-pass{opacity:1}}
+.pass-camera{--catch:calc(var(--goal) * .6)}
+.camera-receiver{left:var(--goal);transform:translateX(-22%);animation:short-route var(--flight-time) linear both}
+.camera-ball-track{animation:short-pass var(--flight-time) linear both}.camera-arc{animation:screen-arc var(--flight-time) linear both}
+@keyframes short-route{from{transform:translateX(calc(-22% + var(--catch) * .3))}to{transform:translateX(calc(-22% + var(--catch)))}}
+@keyframes short-pass{0%,16%{transform:none}100%{transform:translateX(var(--catch))}}
+@keyframes screen-arc{0%,16%{transform:translate(-50%,-5dvh)}48%{transform:translate(-50%,-16dvh) rotate(-14deg)}100%{transform:translate(-50%,calc(var(--player-height) * -.4)) rotate(15deg) scale(.6)}}
+.held-pass{animation:none;opacity:0}.pass-camera[data-caught=true] .camera-ball-track{visibility:hidden}.pass-camera[data-complete=true] .held-pass{opacity:1}
+.pass-camera[data-complete=true] .camera-receiver{animation:carry var(--run-time) linear both}
+@keyframes carry{from{transform:translateX(calc(var(--catch) - 22%))}to{transform:translateX(calc(var(--travel) - 22%))}}
+.pass-camera[data-complete=true] .camera-receiver svg{animation:stride 180ms steps(2,end) 12}
+@keyframes stride{50%{transform:translateY(-3px) rotate(3deg)}}
+.pass-camera[data-touchdown=true] .camera-receiver svg{animation:endzone-hop .6s ease-out 3}
+@keyframes endzone-hop{50%{transform:translateY(-2.5dvh) rotate(-8deg)}}
+.pass-camera[data-touchdown=true] .camera-call{border-color:var(--gold);box-shadow:4px 5px #071424,0 0 24px #deb65360;animation:td-pop .45s ease-out both}
+@keyframes td-pop{from{transform:translateX(-50%) scale(.8)}65%{transform:translateX(-50%) scale(1.08)}}
+.endzone-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}.endzone-confetti i{position:absolute;top:-12px;width:6px;height:10px;animation:confetti-drop 2.2s ease-in both}
+@keyframes confetti-drop{to{transform:translate(16px,105dvh) rotate(240deg)}}
+@media(prefers-reduced-motion:reduce){.pass-camera *, .pass-camera *::before{animation:none!important}.camera-receiver{transform:translateX(calc(var(--catch) - 22%))}.pass-camera[data-complete=true] .camera-receiver{transform:translateX(calc(var(--travel) - 22%))}.camera-ball-track,.endzone-confetti{display:none}}
