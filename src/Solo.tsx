@@ -1,6 +1,5 @@
 import {useEffect, useState, type FormEvent} from 'react';
 import {PassCamera, FLIGHT_MS} from './PassCamera';
-import {Panel} from './GameUI';
 import {mockPassYards, soloQuestions} from './soloDemo';
 import './solo.css';
 
@@ -36,13 +35,12 @@ export function Solo() {
     setPending(mockPassYards(answer));setPhase('flight');
   }
   function replay(){setAnswer('');setPending(0);setYardage([]);setPhase('question')}
-  return <Panel label="MODE 01 • 1 PLAYER" title={phase==='results'?'FINAL WHISTLE':'SOLO DRIVE'}>
+  return <section className="solo-layout" aria-label="Solo drive">
+    <div className="solo-scoreboard"><span>QUESTION <b>{Math.min(questionIndex+1,count)}/{count}</b></span><span>TOTAL SCORE <b>{total} YDS</b></span></div>
     {phase==='results'?<div className="drive-results"><div className="eyebrow">DRIVE COMPLETE</div><h2>{total} YARDS</h2><p>Your total across all {count} throws.</p><ol>{yardage.map((yards,i)=><li key={i}><span>Q{i+1}</span>+{yards}</li>)}</ol><button autoFocus className="arcbtn" onClick={replay}>REPLAY DRIVE →</button></div>:<>
-      <div className="metricbar"><span>QUESTION <b>{questionIndex+1}/{count}</b></span><span>TOTAL SCORE <b>{total} YDS</b></span></div>
       <div className="play-stage">{(phase==='flight'||phase==='landed')&&<PassCamera yards={pending} total={total} question={questionIndex+1} count={count} landed={phase==='landed'}><Quarterback/></PassCamera>}
-        {phase==='question' && <form className="play-call" onSubmit={submit} aria-labelledby="solo-question"><div className="eyebrow">PLAY CALL / {String(questionIndex+1).padStart(2,'0')}</div><h2 id="solo-question" className="question">{soloQuestions[questionIndex]}</h2><label htmlFor="solo-response">YOUR ANSWER</label><div className="response-row"><input autoFocus id="solo-response" autoComplete="off" value={answer} maxLength={200} onChange={e=>setAnswer(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&(e.nativeEvent.isComposing||e.nativeEvent.keyCode===229))e.preventDefault()}} placeholder="Type your answer…"/><button className="arcbtn" disabled={!answer.trim()}>THROW PASS →</button></div></form>}
+        {phase==='question' && <form className="play-call" onSubmit={submit} aria-labelledby="solo-question"><div className="eyebrow">SOLO DRIVE / PRACTICE</div><h2 id="solo-question" className="question">{soloQuestions[questionIndex]}</h2><label htmlFor="solo-response">YOUR ANSWER</label><div className="response-row"><input autoFocus id="solo-response" autoComplete="off" value={answer} maxLength={200} onChange={e=>setAnswer(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&(e.nativeEvent.isComposing||e.nativeEvent.keyCode===229))e.preventDefault()}} placeholder="Type your answer…"/><button className="arcbtn" disabled={!answer.trim()}>THROW PASS →</button></div></form>}
       </div>
-      <div className="pass-status" role="status">{phase==='question'?'FIRST DOWN · BALL ON THE 0':phase==='flight'?'PASS IN THE AIR…':`+${pending} YARDS`}</div><p className="note">Practice drive · Each typed answer earns 65 mock yards.</p>
     </>}
-  </Panel>;
+  </section>;
 }
