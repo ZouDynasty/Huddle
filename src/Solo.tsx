@@ -1,4 +1,5 @@
-import {useEffect, useState, type CSSProperties, type FormEvent} from 'react';
+import {useEffect, useState, type FormEvent} from 'react';
+import {PassCamera, FLIGHT_MS} from './PassCamera';
 import {Panel} from './GameUI';
 import {mockPassYards, soloQuestions} from './soloDemo';
 import './solo.css';
@@ -7,14 +8,7 @@ function Quarterback(){const sprite=['  BBBB   ',' BBBBBW  ',' BBBSSSS ','   SSS
 
 type Phase = 'question' | 'flight' | 'landed' | 'results';
 
-function PassingField({yards, phase}: {yards:number; phase:Phase}) {
-  return <div className="solo-pitch" style={{'--distance': `${yards}%`} as CSSProperties} aria-label={`Football field: ${phase==='landed' ? yards : 0} yards`}>
-    <div className="pitch-lanes"><div className="pitch-scale">{Array.from({length:11},(_,i)=><span key={i} style={{left:`${i*10}%`}}>{i*10}</span>)}</div>
-      <div className={'passer '+(phase==='flight'?'release':'')}><Quarterback/></div>
-      {phase!=='question' && <div className="pass-flight"><span className="pigskin"/></div>}
-      {phase==='landed' && <div className="landing-pin"/>}
-    </div></div>;
-}
+
 
 export function Solo() {
   const [phase,setPhase]=useState<Phase>('question');
@@ -27,7 +21,7 @@ export function Solo() {
 
   useEffect(()=>{
     if(phase==='flight') {
-      const timer=window.setTimeout(()=>{setYardage(prev=>[...prev,pending]);setPhase('landed')},1500);
+      const timer=window.setTimeout(()=>{setYardage(prev=>[...prev,pending]);setPhase('landed')},FLIGHT_MS);
       return ()=>window.clearTimeout(timer);
     }
     if(phase==='landed') {
@@ -45,7 +39,7 @@ export function Solo() {
   return <Panel label="MODE 01 • 1 PLAYER" title={phase==='results'?'FINAL WHISTLE':'SOLO DRIVE'}>
     {phase==='results'?<div className="drive-results"><div className="eyebrow">DRIVE COMPLETE</div><h2>{total} YARDS</h2><p>Your total across all {count} throws.</p><ol>{yardage.map((yards,i)=><li key={i}><span>Q{i+1}</span>+{yards}</li>)}</ol><button autoFocus className="arcbtn" onClick={replay}>REPLAY DRIVE →</button></div>:<>
       <div className="metricbar"><span>QUESTION <b>{questionIndex+1}/{count}</b></span><span>TOTAL SCORE <b>{total} YDS</b></span></div>
-      <div className="play-stage"><PassingField phase={phase} yards={pending}/>
+      <div className="play-stage">{(phase==='flight'||phase==='landed')&&<PassCamera yards={pending} total={total} question={questionIndex+1} count={count} landed={phase==='landed'}><Quarterback/></PassCamera>}
         {phase==='question' && <form className="play-call" onSubmit={submit} aria-labelledby="solo-question"><div className="eyebrow">PLAY CALL / {String(questionIndex+1).padStart(2,'0')}</div><h2 id="solo-question" className="question">{soloQuestions[questionIndex]}</h2><label htmlFor="solo-response">YOUR ANSWER</label><div className="response-row"><input autoFocus id="solo-response" autoComplete="off" value={answer} maxLength={200} onChange={e=>setAnswer(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&(e.nativeEvent.isComposing||e.nativeEvent.keyCode===229))e.preventDefault()}} placeholder="Type your answer…"/><button className="arcbtn" disabled={!answer.trim()}>THROW PASS →</button></div></form>}
       </div>
       <div className="pass-status" role="status">{phase==='question'?'FIRST DOWN · BALL ON THE 0':phase==='flight'?'PASS IN THE AIR…':`+${pending} YARDS`}</div><p className="note">Practice drive · Each typed answer earns 65 mock yards.</p>
