@@ -1,10 +1,8 @@
-import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
+import {useEffect,useRef,type CSSProperties,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import './camera.css';
 
-const CATCH_MS = 1200;
-const RUN_MS = 2200;
-export const FLIGHT_MS = CATCH_MS + RUN_MS;
+export const FLIGHT_MS = 3400;
 
 type Props = {yards:number;total:number;question:number;count:number;landed:boolean;children:ReactNode};
 
@@ -15,15 +13,10 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
     element?.showModal();
     return ()=>element?.close();
   },[]);
-  const [caught,setCaught]=useState(false);
-  useEffect(()=>{
-    const timer=window.setTimeout(()=>setCaught(true),CATCH_MS);
-    return ()=>window.clearTimeout(timer);
-  },[]);
   const touchdown=landed && yards===100;
   const distance=Math.max(0,Math.min(100,yards))*100/120;
-  const vars={'--travel':`${distance}vw`,'--flight-time':`${CATCH_MS}ms`,'--run-time':`${RUN_MS}ms`} as CSSProperties;
-  return createPortal(<dialog ref={dialog} className="pass-camera" data-caught={caught} data-complete={caught && yards>0} data-touchdown={touchdown} style={vars} aria-label="Downfield pass camera" onCancel={e=>e.preventDefault()}>
+  const vars={'--travel':`${distance}vw`,'--route':`${yards ? distance : 5}vw`,'--flight-time':`${FLIGHT_MS}ms`} as CSSProperties;
+  return createPortal(<dialog ref={dialog} className="pass-camera" data-caught={landed} data-complete={landed && yards>0} data-touchdown={touchdown} style={vars} aria-label="Downfield pass camera" onCancel={e=>e.preventDefault()}>
     <div className="camera-panorama" aria-hidden="true"/>
     <div className="stadium-fans" data-cheering={landed} aria-hidden="true">
       {Array.from({length:32},(_,i)=><svg key={i} viewBox="0 0 14 16" shapeRendering="crispEdges" style={{'--delay':`${(i%8)*48}ms`,color:['#43729c','#c75c43','#e3b455','#668b76','#ddd3bb'][i*3%5]} as CSSProperties}>
@@ -42,6 +35,6 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
     </div>
     <div className="camera-hud"><div><small>HUDDLE BROADCAST</small><b>PASS CAM</b></div><div><small>PLAY {question}/{count}</small><b>{total} YDS</b></div></div>
     {touchdown && <div className="endzone-confetti" aria-hidden="true">{Array.from({length:32},(_,i)=><i key={i} style={{left:`${(i*31)%100}%`,animationDelay:`${i%7*80}ms`,background:['var(--gold)','var(--cyan)','var(--cream)'][i%3]}}/>)}</div>}
-    <div className="camera-call" role="status"><small>{touchdown?'PERFECT PLAY / +100 YARDS':landed?(yards?'PASS COMPLETE':'INCOMPLETE'):'SOLO DRIVE / SIDELINE FEED'}</small><strong>{touchdown?'TOUCHDOWN!':landed?`+${yards} YARDS`:caught?(yards?'ON THE RUN':'BALL DOWN'):'BALL IN FLIGHT'}</strong></div>
+    <div className="camera-call" role="status"><small>{touchdown?'PERFECT PLAY / +100 YARDS':landed?(yards?'PASS COMPLETE':'INCOMPLETE'):'SOLO DRIVE / SIDELINE FEED'}</small><strong>{touchdown?'TOUCHDOWN!':landed?`+${yards} YARDS`:'BALL IN FLIGHT'}</strong></div>
   </dialog>,document.body);
 }
