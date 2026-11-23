@@ -17,6 +17,13 @@
 .stadium-fans svg{width:min(2.6vw,2.9dvh);overflow:visible}.fan-arms{transform:translateY(3px) scaleX(.74);transform-origin:center}
 .stadium-fans[data-cheering=true] .fan-arms{transform:none}
 @media(prefers-reduced-motion:no-preference){.stadium-fans[data-cheering=true] svg{animation:stand-cheer 540ms steps(4) var(--delay) 2}.stadium-fans[data-cheering=true] .fan-arms{animation:pump-arms 540ms steps(2) var(--delay) 2}}
+.pass-camera[data-sack=true] :is(.camera-ball-track,.camera-receiver,.camera-pin,.flight-turf){display:none}
+.pass-camera[data-sack=true] :is(.camera-hud,.camera-call){animation:none}
+.pass-camera[data-sack=true] .camera-qb,.sack-defender{position:absolute;left:42%;bottom:27%;width:clamp(46px,10dvh,84px);transform-origin:center bottom}
+.pass-camera[data-sack=true] .camera-qb{transform:translate(-55%,8%) rotate(-72deg);animation:pocket-collapse var(--flight-time) ease-out both}
+.sack-defender{transform:translate(-8%,5%) rotate(-48deg);animation:pocket-rush var(--flight-time) ease-in-out both}.sack-defender svg{transform:scaleX(-1)}.sack-defender rect[fill='#3166bd']{fill:#a53547}
+@keyframes pocket-collapse{0%,62%{transform:none}71%{transform:translate(-10%,-3%) rotate(-14deg)}86%,100%{transform:translate(-55%,8%) rotate(-72deg)}}
+@keyframes pocket-rush{0%{transform:translateX(33vw)}60%{transform:translateX(65%) rotate(-18deg)}85%,100%{transform:translate(-8%,5%) rotate(-48deg)}}
 @keyframes stand-cheer{0%,100%{transform:none}42%{transform:translateY(-.85dvh)}}@keyframes pump-arms{0%,100%{transform:translateY(2px)}42%{transform:translateY(-1px)}}
 .camera-call{bottom:auto;top:clamp(80px,16dvh,120px)}
 .camera-turf{position:absolute;inset:57% 0 0;background:repeating-linear-gradient(135deg,#204b42 0 10px,#234e45 10px 20px);border-block:3px solid #e2e6cc}
@@ -44,11 +51,11 @@
 .flight-turf{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 260ms;background-color:#35744e;background-image:repeating-linear-gradient(90deg,#ebeed1cf 0 1.4px,transparent 1.4px calc(100vw / 24)),repeating-linear-gradient(90deg,#ffffff06 0 calc(100vw / 24),transparent calc(100vw / 24) calc(100vw / 12)),repeating-linear-gradient(0deg,transparent 0 3px,#173d2914 3px 4px)}
 .flight-markings{position:absolute;inset:0 var(--goal);z-index:1}.flight-markings .yard-stripe{border:0}.flight-markings .yard-stripe span{top:69%;bottom:auto;padding:0 .13em;background:#377650;font-size:clamp(8px,1.3vw,17px);line-height:1;color:#f3efd6}.flight-markings .yard-stripe span::before{content:attr(data-number);position:absolute;inset:auto 0 14dvh;text-align:center;background:inherit;transform:rotate(180deg)}
 .flight-turf::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#e3e7cfab 0 1px,transparent 1px calc(100vw / 120));mask-image:repeating-linear-gradient(0deg,transparent 0 10dvh,#000 10dvh 10.8dvh)}
-.pass-camera[data-caught=false] .camera-receiver{visibility:hidden}
+.pass-camera[data-sack=false][data-caught=false] .camera-receiver{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
-  .pass-camera[data-caught=false] .flight-turf{animation:isolate-ball var(--flight-time) linear both}
-  .pass-camera[data-caught=false] :is(.camera-qb,.camera-hud,.camera-call){animation:leave-shot var(--flight-time) linear both}
-  .pass-camera[data-caught=false] .camera-qb{animation:camera-throw var(--flight-time) linear both,leave-shot var(--flight-time) linear both}
+  .pass-camera[data-sack=false][data-caught=false] .flight-turf{animation:isolate-ball var(--flight-time) linear both}
+  .pass-camera[data-sack=false][data-caught=false] :is(.camera-qb,.camera-hud,.camera-call){animation:leave-shot var(--flight-time) linear both}
+  .pass-camera[data-sack=false][data-caught=false] .camera-qb{animation:camera-throw var(--flight-time) linear both,leave-shot var(--flight-time) linear both}
   .camera-ball{animation:spiral-wobble 280ms ease-in-out infinite alternate}
   .ball-laces{animation:roll-laces 280ms linear infinite;transform-origin:14px 8px}
 }
