@@ -32,7 +32,13 @@
 .camera-ball-track{animation:short-pass var(--flight-time) linear both}.camera-arc{animation:screen-arc var(--flight-time) linear both}
 @keyframes short-route{from{transform:translateX(calc(-22% + 2vw))}to{transform:translateX(calc(-22% + var(--catch)))}}
 @keyframes short-pass{0%,16%{transform:none}100%{transform:translateX(var(--catch))}}
-@keyframes screen-arc{0%,16%{transform:translate(-50%,-5dvh)}48%{transform:translate(-50%,-16dvh) rotate(-14deg)}100%{transform:translate(-50%,calc(var(--player-height) * -.4)) rotate(15deg) scale(.6)}}
+.tracking-shot{position:absolute;inset:0;transform-origin:0 70%}.tracking-shot .yard-stripe span{bottom:33%}
+.camera-arc{--hand:calc(var(--player-height) * -.5);--apex:clamp(5dvh,calc(5dvh + var(--route) * .15),15dvh)}
+@keyframes screen-arc{
+  0%,16%{transform:translate(-50%,calc(50% + var(--hand))) rotate(-24deg) scale(.67);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+  58%{transform:translate(-50%,calc(50% + var(--hand) - var(--apex))) rotate(0deg) scale(.82);animation-timing-function:cubic-bezier(.333,0,.667,.333)}
+  100%{transform:translate(-50%,calc(50% + var(--hand))) rotate(24deg) scale(.6)}
+}
 .held-pass{animation:none;opacity:0}.pass-camera[data-caught=true] .camera-ball-track{visibility:hidden}.pass-camera[data-complete=true] .held-pass{opacity:1}
 .pass-camera[data-caught=false] .camera-receiver svg{animation:stride 180ms steps(2,end) infinite}
 @keyframes stride{50%{transform:translateY(-3px) rotate(3deg)}}

@@ -16,7 +16,25 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
   const touchdown=landed && yards===100;
   const distance=Math.max(0,Math.min(100,yards))*100/120;
   const vars={'--travel':`${distance}vw`,'--route':`${yards ? distance : 5}vw`,'--flight-time':`${FLIGHT_MS}ms`} as CSSProperties;
+  const scene=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    if(!scene.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const pullback=800;
+    const route=yards ? distance : 5;
+    const smooth=(t:number)=>t*t*(3-2*t);
+    const frames=Array.from({length:85},(_,i)=>{
+      const time=i/84*(FLIGHT_MS+pullback);
+      const flight=Math.max(0,Math.min(1,(time/FLIGHT_MS-.16)/.84));
+      const zoom=1+.85*smooth(Math.min(1,flight/.24))*(1-smooth(Math.max(0,(time-FLIGHT_MS)/pullback)));
+      const ballX=100/12+route*flight;
+      const pan=Math.max(100*(1-zoom),Math.min(0,50-ballX*zoom));
+      return {transform:`translateX(${pan}vw) scale(${zoom})`};
+    });
+    const camera=scene.current.animate(frames,{duration:FLIGHT_MS+pullback,fill:'both'});
+    return ()=>camera.cancel();
+  },[distance,yards]);
   return createPortal(<dialog ref={dialog} className="pass-camera" data-caught={landed} data-complete={landed && yards>0} data-touchdown={touchdown} style={vars} aria-label="Downfield pass camera" onCancel={e=>e.preventDefault()}>
+    <div ref={scene} className="tracking-shot" aria-hidden="true">
     <div className="camera-panorama" aria-hidden="true"/>
     <div className="stadium-fans" data-cheering={landed} aria-hidden="true">
       {Array.from({length:32},(_,i)=><svg key={i} viewBox="0 0 14 16" shapeRendering="crispEdges" style={{'--delay':`${(i%8)*48}ms`,color:['#43729c','#c75c43','#e3b455','#668b76','#ddd3bb'][i*3%5]} as CSSProperties}>
@@ -32,6 +50,7 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
       <div className="camera-qb">{children}</div>
       <div className="camera-ball-track"><div className="camera-arc"><svg className="camera-ball" viewBox="0 0 28 16" shapeRendering="crispEdges"><path fill="#35252b" d="M0 6h2V4h3V2h4V0h10v2h4v2h3v2h2v4h-2v2h-3v2h-4v2H9v-2H5v-2H2v-2H0z"/><path fill="#c47845" d="M2 7h3V5h3V3h12v2h3v2h3v2h-3v2h-3v2H8v-2H5V9H2z"/><path fill="#f9ebcb" d="M6 5h2v6H6zm14 0h2v6h-2zM10 6h8v2h-8zm1-2h2v5h-2zm4 0h2v5h-2z"/></svg></div></div>
       {landed&&<div className="camera-pin">{yards} YD</div>}
+    </div>
     </div>
     <div className="camera-hud"><div><small>HUDDLE BROADCAST</small><b>PASS CAM</b></div><div><small>PLAY {question}/{count}</small><b>{total} YDS</b></div></div>
     {touchdown && <div className="endzone-confetti" aria-hidden="true">{Array.from({length:32},(_,i)=><i key={i} style={{left:`${(i*31)%100}%`,animationDelay:`${i%7*80}ms`,background:['var(--gold)','var(--cyan)','var(--cream)'][i%3]}}/>)}</div>}
