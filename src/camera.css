@@ -10,6 +10,7 @@
   85.99%{opacity:1}
   86%,100%{transform:translate(-50%,calc(-2.5dvh - var(--player-height)*.45)) rotate(15deg) scale(.55);opacity:0}
 }
+.camera-team{position:absolute;right:max(env(safe-area-inset-right),clamp(12px,4vw,52px));bottom:max(env(safe-area-inset-bottom),clamp(12px,3vh,28px));background:#0c172cf5;color:var(--cream);border:2px solid #60758a;border-left:4px solid var(--gold);box-shadow:3px 4px #091424;padding:7px 12px;line-height:1;pointer-events:none}.camera-team small{display:block;font:11px var(--hud);color:#85e9ec;letter-spacing:.08em}.camera-team strong{display:block;margin-top:4px;font:clamp(10px,1vw,14px) var(--pixel)}
 .pass-camera{--goal:calc(100vw / 12);--player-height:clamp(44px,10dvh,84px)}
 .camera-panorama,.camera-world{inset:0;width:100%;animation:none}
 .stadium-fans{position:absolute;inset:auto 0 53%;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none}
