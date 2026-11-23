@@ -25,7 +25,7 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
     const frames=Array.from({length:85},(_,i)=>{
       const time=i/84*(FLIGHT_MS+pullback);
       const flight=Math.max(0,Math.min(1,(time/FLIGHT_MS-.16)/.84));
-      const zoom=1+.85*smooth(Math.min(1,flight/.24))*(1-smooth(Math.max(0,(time-FLIGHT_MS)/pullback)));
+      const zoom=1+2.8*smooth(Math.min(1,flight/.18))*(1-smooth(Math.max(0,(time-FLIGHT_MS)/pullback)));
       const ballX=100/12+route*flight;
       const pan=Math.max(100*(1-zoom),Math.min(0,50-ballX*zoom));
       return {transform:`translateX(${pan}vw) scale(${zoom})`};
@@ -46,9 +46,10 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
       <div className="camera-turf"><div className="playing-field">
         {Array.from({length:21},(_,i)=><div key={i} className="yard-stripe" style={{left:`${i*5}%`}}>{i>0&&i<20&&i%2===0&&<span>{Math.min(i,20-i)*5}</span>}</div>)}
       </div></div>
+      <div className="flight-turf"/>
       <div className="camera-receiver"><svg viewBox="0 0 18 24" shapeRendering="crispEdges"><path fill="#101c30" d="M8 0h6v2h2v6h-2v2h2v7h-2v5h2v2h-6v-6H8v6H2v-2h3v-7H4V9h4z"/><path fill="#376cb7" d="M8 2h6v2h2v2H7V3h1zm-2 8h8v6H6z"/><path fill="#eeb985" d="M7 6h6v3H8V8H6z"/><path fill="#faf1da" d="M10 2h2v3h-2zm-4 14h8v3h-3v-1H8v2H5zm3-5h3v1h-1v3H9z"/><g className="receiver-arms"><path fill="#efba83" d="M4 9h3v5H2v-3H0V7h3v4h1z"/><path fill="#fff6de" d="M0 7h3v3H0z"/></g><g className="held-pass"><path fill="#42271e" d="M2 11h2v-1h5v1h2v3H9v1H4v-1H2z"/><path fill="#c57946" d="M3 12h7v2H3z"/><path fill="#fff3d5" d="M5 11h3v1H5z"/></g></svg></div>
       <div className="camera-qb">{children}</div>
-      <div className="camera-ball-track"><div className="camera-arc"><svg className="camera-ball" viewBox="0 0 28 16" shapeRendering="crispEdges"><path fill="#35252b" d="M0 6h2V4h3V2h4V0h10v2h4v2h3v2h2v4h-2v2h-3v2h-4v2H9v-2H5v-2H2v-2H0z"/><path fill="#c47845" d="M2 7h3V5h3V3h12v2h3v2h3v2h-3v2h-3v2H8v-2H5V9H2z"/><path fill="#f9ebcb" d="M6 5h2v6H6zm14 0h2v6h-2zM10 6h8v2h-8zm1-2h2v5h-2zm4 0h2v5h-2z"/></svg></div></div>
+      <div className="camera-ball-track"><div className="camera-arc"><svg className="camera-ball" viewBox="0 0 28 16" shapeRendering="crispEdges"><path fill="#35252b" d="M0 6h2V4h3V2h4V0h10v2h4v2h3v2h2v4h-2v2h-3v2h-4v2H9v-2H5v-2H2v-2H0z"/><path fill="#c47845" d="M2 7h3V5h3V3h12v2h3v2h3v2h-3v2h-3v2H8v-2H5V9H2z"/><path fill="#f9ebcb" d="M6 5h2v6H6zm14 0h2v6h-2z"/><path className="ball-laces" fill="#f9ebcb" d="M10 6h8v2h-8zm1-2h2v5h-2zm4 0h2v5h-2z"/></svg></div></div>
       {landed&&<div className="camera-pin">{yards} YD</div>}
     </div>
     </div>

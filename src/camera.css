@@ -32,7 +32,7 @@
 .camera-ball-track{animation:short-pass var(--flight-time) linear both}.camera-arc{animation:screen-arc var(--flight-time) linear both}
 @keyframes short-route{from{transform:translateX(calc(-22% + 2vw))}to{transform:translateX(calc(-22% + var(--catch)))}}
 @keyframes short-pass{0%,16%{transform:none}100%{transform:translateX(var(--catch))}}
-.tracking-shot{position:absolute;inset:0;transform-origin:0 70%}.tracking-shot .yard-stripe span{bottom:33%}
+.tracking-shot{position:absolute;inset:0;transform-origin:0 64%}.tracking-shot .yard-stripe span{bottom:33%}
 .camera-arc{--hand:calc(var(--player-height) * -.5);--apex:clamp(5dvh,calc(5dvh + var(--route) * .15),15dvh)}
 @keyframes screen-arc{
   0%,16%{transform:translate(-50%,calc(50% + var(--hand))) rotate(-24deg) scale(.67);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
@@ -40,7 +40,20 @@
   100%{transform:translate(-50%,calc(50% + var(--hand))) rotate(24deg) scale(.6)}
 }
 .held-pass{animation:none;opacity:0}.pass-camera[data-caught=true] .camera-ball-track{visibility:hidden}.pass-camera[data-complete=true] .held-pass{opacity:1}
-.pass-camera[data-caught=false] .camera-receiver svg{animation:stride 180ms steps(2,end) infinite}
+.flight-turf{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 260ms;background-color:#35744e;background-image:repeating-linear-gradient(90deg,#ebeed1cf 0 1.4px,transparent 1.4px calc(100vw / 24)),repeating-linear-gradient(90deg,#ffffff06 0 calc(100vw / 24),transparent calc(100vw / 24) calc(100vw / 12)),repeating-linear-gradient(0deg,transparent 0 3px,#173d2914 3px 4px)}
+.flight-turf::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#e3e7cfab 0 1px,transparent 1px calc(100vw / 120));mask-image:repeating-linear-gradient(0deg,transparent 0 10dvh,#000 10dvh 10.8dvh)}
+.pass-camera[data-caught=false] .camera-receiver{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .pass-camera[data-caught=false] .flight-turf{animation:isolate-ball var(--flight-time) linear both}
+  .pass-camera[data-caught=false] :is(.camera-qb,.camera-hud,.camera-call){animation:leave-shot var(--flight-time) linear both}
+  .pass-camera[data-caught=false] .camera-qb{animation:camera-throw var(--flight-time) linear both,leave-shot var(--flight-time) linear both}
+  .camera-ball{animation:spiral-wobble 280ms ease-in-out infinite alternate}
+  .ball-laces{animation:roll-laces 280ms linear infinite;transform-origin:14px 8px}
+}
+@keyframes isolate-ball{0%,16%{opacity:0}28%,100%{opacity:1}}
+@keyframes leave-shot{0%,16%{opacity:1}25%,100%{opacity:0}}
+@keyframes roll-laces{0%{transform:translateY(0);opacity:1}28%{transform:translateY(4px) scaleY(.45);opacity:.8}38%,66%{opacity:0}68%{transform:translateY(-4px) scaleY(.45);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spiral-wobble{from{transform:rotate(-4deg) scaleY(.92)}to{transform:rotate(4deg) scaleY(1.04)}}
 @keyframes stride{50%{transform:translateY(-3px) rotate(3deg)}}
 .pass-camera[data-touchdown=true] .camera-receiver svg{animation:endzone-hop .6s ease-out 3}
 @keyframes endzone-hop{50%{transform:translateY(-2.5dvh) rotate(-8deg)}}
