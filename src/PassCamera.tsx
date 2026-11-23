@@ -17,6 +17,12 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
   const vars={'--travel':`${distance}vw`,'--flight-time':`${FLIGHT_MS}ms`} as CSSProperties;
   return createPortal(<dialog ref={dialog} className="pass-camera" style={vars} aria-label="Downfield pass camera" onCancel={e=>e.preventDefault()}>
     <div className="camera-panorama" aria-hidden="true"/>
+    <div className="stadium-fans" data-cheering={landed} aria-hidden="true">
+      {Array.from({length:32},(_,i)=><svg key={i} viewBox="0 0 14 16" shapeRendering="crispEdges" style={{'--delay':`${(i%8)*48}ms`,color:['#43729c','#c75c43','#e3b455','#668b76','#ddd3bb'][i*3%5]} as CSSProperties}>
+        <g fill={['#e8b98b','#b47c54','#ca9669'][i%3]}><path d="M5 3h5v5H5z"/><g className="fan-arms"><path d="M0 3h2v3h2v3H2V7H0zm12 0h2v4h-2v2h-2V6h2z"/></g></g>
+        <path fill="#252f41" d="M5 2h5v2H5zm-1 9h7v5H8v-3H7v3H4z"/><path fill="currentColor" d="M4 8h7v5H4zM3 8h2v3H3zm7 0h2v3h-2z"/>
+      </svg>)}
+    </div>
     <div className="camera-world" aria-hidden="true">
       <div className="camera-turf"><div className="playing-field">
         {Array.from({length:21},(_,i)=><div key={i} className="yard-stripe" style={{left:`${i*5}%`}}>{i>0&&i<20&&i%2===0&&<span>{Math.min(i,20-i)*5}</span>}</div>)}
