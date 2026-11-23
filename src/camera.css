@@ -41,6 +41,7 @@
 }
 .held-pass{animation:none;opacity:0}.pass-camera[data-caught=true] .camera-ball-track{visibility:hidden}.pass-camera[data-complete=true] .held-pass{opacity:1}
 .flight-turf{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 260ms;background-color:#35744e;background-image:repeating-linear-gradient(90deg,#ebeed1cf 0 1.4px,transparent 1.4px calc(100vw / 24)),repeating-linear-gradient(90deg,#ffffff06 0 calc(100vw / 24),transparent calc(100vw / 24) calc(100vw / 12)),repeating-linear-gradient(0deg,transparent 0 3px,#173d2914 3px 4px)}
+.flight-markings{position:absolute;inset:0 var(--goal);z-index:1}.flight-markings .yard-stripe{border:0}.flight-markings .yard-stripe span{top:69%;bottom:auto;padding:0 .13em;background:#377650;font-size:clamp(8px,1.3vw,17px);line-height:1;color:#f3efd6}.flight-markings .yard-stripe span::before{content:attr(data-number);position:absolute;inset:auto 0 14dvh;text-align:center;background:inherit;transform:rotate(180deg)}
 .flight-turf::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#e3e7cfab 0 1px,transparent 1px calc(100vw / 120));mask-image:repeating-linear-gradient(0deg,transparent 0 10dvh,#000 10dvh 10.8dvh)}
 .pass-camera[data-caught=false] .camera-receiver{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
