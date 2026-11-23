@@ -2,7 +2,7 @@ import {useEffect,useRef,type CSSProperties,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import './camera.css';
 
-export const FLIGHT_MS = 3000;
+export const FLIGHT_MS = 3400;
 
 type Props = {yards:number;total:number;question:number;count:number;landed:boolean;children:ReactNode};
 
