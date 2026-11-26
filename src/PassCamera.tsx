@@ -57,7 +57,6 @@ export function PassCamera({yards,total,question,count,landed,children,action}:P
       <div className="flight-turf"><div className="flight-markings"><YardLines/></div></div>
       <div className="camera-receiver"><div className="catch-pose"><img className="athlete-art" src="/receiver.png" alt=""/><span className="caught-football"/></div></div>
       <div className="camera-qb">{children}</div>
-      {yards===0 && <div className="sack-defender"><img className="athlete-art" src="/rusher.png" alt=""/></div>}
       <div className="camera-ball-track"><div className="camera-arc"><div className="spiral-wake">{Array.from({length:7},(_,i)=><i key={i} style={{'--spark-delay':`${-i*57}ms`,'--scatter':`${(i%3-1)*.48}em` } as CSSProperties}/>)}</div><svg className="camera-ball" viewBox="0 0 28 16" shapeRendering="crispEdges"><path fill="#35252b" d="M0 6h2V4h3V2h4V0h10v2h4v2h3v2h2v4h-2v2h-3v2h-4v2H9v-2H5v-2H2v-2H0z"/><path fill="#c47845" d="M2 7h3V5h3V3h12v2h3v2h3v2h-3v2h-3v2H8v-2H5V9H2z"/><path fill="#f9ebcb" d="M6 5h2v6H6zm14 0h2v6h-2z"/><path className="ball-laces" fill="#f9ebcb" d="M10 6h8v2h-8zm1-2h2v5h-2zm4 0h2v5h-2z"/></svg></div></div>
       {landed&&<div className="camera-pin">{yards} YD</div>}
     </div>

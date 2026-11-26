@@ -2,8 +2,9 @@ import {useEffect, useState, type CSSProperties, type FormEvent} from 'react';
 import {PassCamera, FLIGHT_MS} from './PassCamera';
 import {scoreAnswer, soloQuestions} from './soloDemo';
 import './solo.css';
+import {QuarterbackSprite} from './QuarterbackSprite';
 
-function Quarterback(){return <img className="athlete-art" src="/quarterback.png" alt=""/>}
+function Quarterback(){return <QuarterbackSprite/>}
 
 type Phase = 'question' | 'flight' | 'landed' | 'results';
 

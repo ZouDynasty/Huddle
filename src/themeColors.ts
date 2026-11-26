@@ -14,10 +14,16 @@ function readableAccent(hex: string) {
   return '#ffffff';
 }
 const foreground = (bg: string) => luminance(bg) > .179 ? '#000000' : '#ffffff';
-export const defaultTokens = { '--team-primary': '#1b2941', '--team-secondary': '#ff806b', '--team-accent': '#ffd067',
+// Very dark primaries would vanish against the sprite outline, so the jersey is lifted slightly.
+function jerseyColor(hex: string) {
+  if (luminance(hex) > .03) return hex;
+  return '#' + channels(hex).map(c => Math.round(c + (255 - c) * .18).toString(16).padStart(2, '0')).join('');
+}
+export const defaultTokens = { '--team-jersey': '#375c84', '--on-jersey': '#ffffff', '--team-primary': '#1b2941', '--team-secondary': '#ff806b', '--team-accent': '#ffd067',
   '--on-primary': '#ffffff', '--on-secondary': '#000000', '--cyan': '#60dce9', '--red': '#ff806b', '--gold': '#ffd067' };
 export function themeTokens(team: TeamPalette) {
-  return { '--team-primary': team.primary, '--team-secondary': team.secondary, '--team-accent': team.accent,
+  const jersey = jerseyColor(team.primary);
+  return { '--team-jersey': jersey, '--on-jersey': foreground(jersey), '--team-primary': team.primary, '--team-secondary': team.secondary, '--team-accent': team.accent,
     '--on-primary': foreground(team.primary), '--on-secondary': foreground(team.secondary),
     '--cyan': readableAccent(team.primary), '--red': readableAccent(team.secondary), '--gold': readableAccent(team.accent) };
 }
