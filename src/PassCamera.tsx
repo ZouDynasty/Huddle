@@ -12,9 +12,9 @@ function YardLines(){
   });
 }
 
-type Props = {yards:number;total:number;question:number;count:number;landed:boolean;children:ReactNode};
+type Props = {yards:number;total:number;question:number;count:number;landed:boolean;children:ReactNode;action?:ReactNode};
 
-export function PassCamera({yards,total,question,count,landed,children}:Props){
+export function PassCamera({yards,total,question,count,landed,children,action}:Props){
   const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
     const element=dialog.current;
@@ -65,5 +65,6 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
     <div className="camera-hud"><div><small>HUDDLE BROADCAST</small><b>{yards===0?'POCKET CAM':'PASS CAM'}</b></div><div><small>PLAY {question}/{count}</small><b>{total} YDS</b></div></div>
     {touchdown && <div className="endzone-confetti" aria-hidden="true">{Array.from({length:32},(_,i)=><i key={i} style={{left:`${(i*31)%100}%`,animationDelay:`${i%7*80}ms`,background:['var(--gold)','var(--cyan)','var(--cream)'][i%3]}}/>)}</div>}
     <div className="camera-call" role="status"><small>{touchdown?'PERFECT PLAY / +100 YARDS':landed?(yards?'PASS COMPLETE':'NO YARDS GAINED'):'SOLO DRIVE / SIDELINE FEED'}</small><strong>{touchdown?'TOUCHDOWN!':yards===0?(landed?'SACK!':'UNDER PRESSURE'):landed?`+${yards} YARDS`:'BALL IN FLIGHT'}</strong></div>
+    {action && <div className="camera-action">{action}</div>}
   </dialog>,document.body);
 }

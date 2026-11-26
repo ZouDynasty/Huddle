@@ -1,7 +1,7 @@
 import {createRoot} from 'react-dom/client';
 import {BrowserRouter,Routes,Route,useLocation,Navigate} from 'react-router-dom';
 import {useEffect,useRef,useState} from 'react';
-import '@fontsource/pixelify-sans/latin-400.css';import '@fontsource/pixelify-sans/latin-500.css';import '@fontsource/pixelify-sans/latin-600.css';import '@fontsource/pixelify-sans/latin-700.css';import './style.css';
+import '@fontsource/jersey-15/latin-400.css';import './style.css';
 import {Home} from './Home';import {Solo} from './Solo';import {Multiplayer} from './Multiplayer';
 import {ArcadeControls} from './ArcadeControls';import {HomeButton} from './HomeButton';
 import {TeamProvider,TeamBadge} from './TeamTheme';import {Crowd} from './Crowd';import './team.css';

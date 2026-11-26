@@ -25,7 +25,9 @@
 @keyframes pocket-collapse{0%,62%{transform:none}71%{transform:translate(-10%,-3%) rotate(-14deg)}86%,100%{transform:translate(-55%,8%) rotate(-72deg)}}
 @keyframes pocket-rush{0%{transform:translateX(33vw)}60%{transform:translateX(65%) rotate(-18deg)}85%,100%{transform:translate(-8%,5%) rotate(-48deg)}}
 @keyframes stand-cheer{0%,100%{transform:none}42%{transform:translateY(-.85dvh)}}@keyframes pump-arms{0%,100%{transform:translateY(2px)}42%{transform:translateY(-1px)}}
-.camera-call{bottom:auto;top:clamp(80px,16dvh,120px)}
+.camera-call{bottom:auto;top:42%;transform:translate(-50%,-50%)}
+.camera-action{position:absolute;left:50%;top:calc(42% + clamp(52px,8dvh,72px));transform:translateX(-50%);z-index:5}.camera-action .arcbtn{margin:0;min-width:180px;font-size:20px;animation:action-in .3s ease-out both}
+@keyframes action-in{from{opacity:0;transform:translateY(6px)}}
 .camera-turf{position:absolute;inset:57% 0 0;background:repeating-linear-gradient(135deg,#204b42 0 10px,#234e45 10px 20px);border-block:3px solid #e2e6cc}
 .playing-field{position:absolute;inset:0 var(--goal);background:repeating-linear-gradient(90deg,#35744e 0 5%,#397953 5% 10%)}
 .playing-field::before,.playing-field::after{content:'';position:absolute;inset:44% 0 auto;height:4%;background:repeating-linear-gradient(90deg,#f5f0d6 0 1px,transparent 1px 1%)}
@@ -76,7 +78,7 @@
 .pass-camera[data-touchdown=true] .camera-receiver svg{animation:endzone-hop .6s ease-out 3}
 @keyframes endzone-hop{50%{transform:translateY(-2.5dvh) rotate(-8deg)}}
 .pass-camera[data-touchdown=true] .camera-call{border-color:var(--gold);box-shadow:4px 5px #071424,0 0 24px #deb65360;animation:td-pop .45s ease-out both}
-@keyframes td-pop{from{transform:translateX(-50%) scale(.8)}65%{transform:translateX(-50%) scale(1.08)}}
+@keyframes td-pop{from{transform:translate(-50%,-50%) scale(.8)}65%{transform:translate(-50%,-50%) scale(1.08)}}
 .endzone-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}.endzone-confetti i{position:absolute;top:-12px;width:6px;height:10px;animation:confetti-drop 2.2s ease-in both}
 @keyframes confetti-drop{to{transform:translate(16px,105dvh) rotate(240deg)}}
 @media(prefers-reduced-motion:reduce){.pass-camera *, .pass-camera *::before{animation:none!important}.camera-receiver{transform:translateX(calc(2vw - 22%))}.pass-camera[data-complete=true] .camera-receiver{transform:translateX(calc(var(--travel) - 22%))}.camera-ball-track,.endzone-confetti{display:none}}
