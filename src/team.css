@@ -21,7 +21,8 @@
   .homecontent .team-picker span { grid-column: 1 / -1; }
 }
 .homecontent .selection { max-width: 960px; }
-.homecontent .mode.rival .modebody img { transform: scaleX(-1); }
+.homecontent .mode-icon { width: clamp(54px, 7vw, 76px); height: 60px; flex: none; }
+.homecontent .modebody h2 { transform: translateY(-6px); }
 .homecontent .cardtop { justify-content: flex-end; }
 .homecontent .cardtop span:only-child { background: none; padding: 0; }
 .arcade-controls { position: absolute; z-index: 2; top: 18px; right: 18px; display: grid; gap: 5px; }
