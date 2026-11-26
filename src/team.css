@@ -3,13 +3,10 @@
 .stadium-raster{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;image-rendering:pixelated;object-fit:cover}.stadium-raster.home{object-fit:fill}.camera-panorama .stadium-raster{z-index:auto}@media(max-width:680px){.stadium-raster.home{object-fit:cover}}@media(max-width:680px){.team-picker{gap:5px;padding-inline:6px;font-size:12px}}
 
 .homecontent {
-  --home-navy: #09234c;
-  --home-blue: #174c9d;
-  --home-red: #ba263a;
+  --home-navy: color-mix(in srgb, var(--team-primary) 32%, var(--ink));
+  --home-blue: var(--team-primary);
+  --home-red: var(--team-secondary);
   --cream: #fff;
-  --cyan: #a7ccff;
-  --red: #ffa7af;
-  --gold: var(--cream);
   color: var(--cream);
   padding-block: clamp(24px, 4vh, 48px);
 }
@@ -40,8 +37,10 @@
 .home.no-scanlines::after { display:none; }
 @media (max-width: 680px) { .arcade-controls { top: 10px; right: 8px; } .arcade-controls > button { width:44px; height:44px; } .homecontent .board { width: min(430px, calc(100% - 96px)); } }
 .homecontent .mode, .homecontent .mode.rival { background: var(--home-navy); }
-.homecontent .mode .cta { background: var(--home-blue); color: var(--cream); }
-.homecontent .mode.rival .cta { background: var(--home-red); color: var(--cream); }
+.homecontent .mode .cta { background: var(--team-primary); color: var(--on-primary); }
+.homecontent .mode.rival .cta { background: var(--team-secondary); color: var(--on-secondary); }
+.homecontent .team-picker select { background: var(--team-primary); color: var(--on-primary); }
+.homecontent .boardface { border-bottom: 5px solid var(--team-accent); }
 @media (max-width: 680px) { .homecontent .board h1 { font-size: clamp(30px, 9.5vw, 50px); } .homecontent .selection { max-width: 470px; } }
 
 @media (min-width: 681px) {
