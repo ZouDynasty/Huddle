@@ -34,5 +34,5 @@ export function TeamPicker() {
 }
 export function TeamBadge() {
   const { id } = useTeam();
-  return <div className="solo-team">{id === 'ARI' ? <img src="/cardinals-pixel.png" alt="" width="44" height="44"/> : <span className="team-code" aria-hidden="true">{id === NO_TEAM ? 'FA' : id}</span>}<div><small>Team</small><strong>{id === NO_TEAM ? 'Free Agent' : paletteFor(id).name}</strong></div></div>;
+  return <div className="solo-team">{id === 'ARI' ? <img className="team-logo" src="/cardinals-logo.png" alt="" width="44" height="44"/> : <span className="team-code" aria-hidden="true">{id === NO_TEAM ? 'FA' : id}</span>}<div><small>Team</small><strong>{id === NO_TEAM ? 'Free Agent' : paletteFor(id).name}</strong></div></div>;
 }
