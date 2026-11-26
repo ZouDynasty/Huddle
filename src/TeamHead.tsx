@@ -76,5 +76,5 @@ export const TeamHead = memo(function TeamHead({team, animal, size = 76, label}:
     return grids[animal].flatMap((row, y) => row.map((c, x) => c && <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={colors[c]}/>));
   }, [team, animal]);
 
-  return <svg className="team-head" viewBox="0 0 24 24" width={size} height={size} shapeRendering="crispEdges" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>{rects}</svg>;
+  return <svg className="team-head" viewBox="0 -1.5 24 24" width={size} height={size} shapeRendering="crispEdges" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>{rects}</svg>;
 });
