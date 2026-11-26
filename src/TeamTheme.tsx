@@ -1,15 +1,17 @@
 import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from 'react';
-import { resolveTeam, teams, teamIds, type TeamId } from './teams';
-import { themeTokens } from './themeColors';
+import { NO_TEAM, paletteFor, resolveTeam, teams, teamIds, type TeamChoice } from './teams';
+import { defaultTokens, themeTokens } from './themeColors';
 
-const key = 'huddle.team';
-const ThemeContext = createContext<{ id: TeamId; selectTeam: (id: string) => void } | null>(null);
+// Versioned so earlier saved picks don't override the new no-team default.
+const key = 'huddle.team.v2';
+const ThemeContext = createContext<{ id: TeamChoice; selectTeam: (id: string) => void } | null>(null);
 export function TeamProvider({ children }: { children: ReactNode }) {
-  const [id, setId] = useState<TeamId>(() => {
-    try { return resolveTeam(localStorage.getItem(key)); } catch { return 'ARI'; }
+  const [id, setId] = useState<TeamChoice>(() => {
+    try { return resolveTeam(localStorage.getItem(key)); } catch { return NO_TEAM; }
   });
   useLayoutEffect(() => {
-    for (const [token, color] of Object.entries(themeTokens(teams[id]))) document.documentElement.style.setProperty(token, color);
+    const tokens = id === NO_TEAM ? defaultTokens : themeTokens(teams[id]);
+    for (const [token, color] of Object.entries(tokens)) document.documentElement.style.setProperty(token, color);
   }, [id]);
   function selectTeam(value: string) {
     const next = resolveTeam(value);
@@ -23,11 +25,14 @@ export function useTeam() {
   if (!theme) throw new Error('TeamProvider is required');
   return theme;
 }
+export function TeamOptions({ short = false }: { short?: boolean }) {
+  return <><option value={NO_TEAM}>{short ? 'NONE' : 'No team selected'}</option>{teamIds.map(code => <option key={code} value={code}>{short ? code : teams[code].name}</option>)}</>;
+}
 export function TeamPicker() {
   const { id, selectTeam } = useTeam();
-  return <label className="team-picker"><span>Select your team</span><select value={id} onChange={e => selectTeam(e.target.value)}>{teamIds.map(code => <option key={code} value={code}>{teams[code].name}</option>)}</select><i aria-hidden="true" /></label>;
+  return <label className="team-picker"><span>Select your team</span><select value={id} onChange={e => selectTeam(e.target.value)}><TeamOptions /></select><i aria-hidden="true" /></label>;
 }
 export function TeamBadge() {
   const { id } = useTeam();
-  return <div className="solo-team">{id === 'ARI' ? <img src="/cardinals-pixel.png" alt="" width="44" height="44"/> : <span className="team-code" aria-hidden="true">{id}</span>}<div><small>Team</small><strong>{teams[id].name}</strong></div></div>;
+  return <div className="solo-team">{id === 'ARI' ? <img src="/cardinals-pixel.png" alt="" width="44" height="44"/> : <span className="team-code" aria-hidden="true">{id === NO_TEAM ? 'FA' : id}</span>}<div><small>Team</small><strong>{id === NO_TEAM ? 'Free Agent' : paletteFor(id).name}</strong></div></div>;
 }

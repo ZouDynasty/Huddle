@@ -14,6 +14,8 @@ function readableAccent(hex: string) {
   return '#ffffff';
 }
 const foreground = (bg: string) => luminance(bg) > .179 ? '#000000' : '#ffffff';
+export const defaultTokens = { '--team-primary': '#1b2941', '--team-secondary': '#ff806b', '--team-accent': '#ffd067',
+  '--on-primary': '#ffffff', '--on-secondary': '#000000', '--cyan': '#60dce9', '--red': '#ff806b', '--gold': '#ffd067' };
 export function themeTokens(team: TeamPalette) {
   return { '--team-primary': team.primary, '--team-secondary': team.secondary, '--team-accent': team.accent,
     '--on-primary': foreground(team.primary), '--on-secondary': foreground(team.secondary),

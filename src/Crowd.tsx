@@ -1,5 +1,5 @@
 import {useEffect,useRef} from 'react';
-import {teams} from './teams';
+import {paletteFor} from './teams';
 import {useTeam} from './TeamTheme';
 import {drawFieldMarkings} from './pixelStadium';
 
@@ -15,7 +15,7 @@ export function Crowd({scene,replay=false}:{scene:'home'|'sideline';replay?:bool
       const w=canvas.width=art.naturalWidth,h=canvas.height=art.naturalHeight;
       ctx.drawImage(mask,0,0);const roles=ctx.getImageData(0,0,w,h).data;
       ctx.drawImage(art,0,0);const frame=ctx.getImageData(0,0,w,h);
-      const t=teams[id],colors=[t.primary,t.secondary,t.accent].map(hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)));
+      const t=paletteFor(id),colors=[t.primary,t.secondary,t.accent].map(hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)));
       for(let i=0;i<roles.length;i+=4){const role=roles[i];if(!role)continue;const shade=roles[i+1]/180;for(let c=0;c<3;c++)frame.data[i+c]=colors[role-1][c]*shade;}
       ctx.putImageData(frame,0,0);if(scene==='sideline'&&!replay)drawFieldMarkings(ctx,w,h);
     }).catch(()=>{/* The original CSS artwork remains visible if the overlay cannot load. */});

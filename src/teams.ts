@@ -36,6 +36,10 @@ export const teams = {
 };
 export type TeamId = keyof typeof teams;
 export const teamIds = Object.keys(teams) as TeamId[];
-export function resolveTeam(value: unknown): TeamId {
-  return typeof value === 'string' && Object.hasOwn(teams, value) ? value as TeamId : 'ARI';
+export const NO_TEAM = 'NONE';
+export type TeamChoice = TeamId | typeof NO_TEAM;
+export const defaultPalette = palette('No team selected', '#1b2941', '#ff806b', '#ffd067');
+export const paletteFor = (id: TeamChoice) => id === NO_TEAM ? defaultPalette : teams[id];
+export function resolveTeam(value: unknown): TeamChoice {
+  return typeof value === 'string' && Object.hasOwn(teams, value) ? value as TeamId : NO_TEAM;
 }
