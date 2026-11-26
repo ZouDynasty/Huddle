@@ -30,6 +30,12 @@
 .arcade-controls > button:hover, .arcade-controls > button[aria-pressed=true] { color: white; background: #536a7d; }
 .arcade-controls > button:active { transform: translateY(1px); }
 .arcade-controls svg { width: 24px; height: 24px; shape-rendering: crispEdges; fill: currentColor; }
+.corner-btn { display: grid; place-items: center; flex: none; width: 50px; height: 46px; color: #c0d0e0; background: #465969; border: 3px solid #243341; box-shadow: inset 2px 2px #718494, inset -2px -2px #344250, 2px 2px #182430; }
+.corner-btn:hover { color: white; background: #536a7d; }
+.corner-btn:active { transform: translateY(1px); }
+.corner-btn svg { width: 24px; height: 24px; shape-rendering: crispEdges; fill: currentColor; }
+.corner-btn-floating { position: fixed; z-index: 20; left: 18px; bottom: 18px; }
+@media (max-width: 680px) { .corner-btn { width: 44px; height: 44px; } .corner-btn-floating { left: 8px; bottom: 10px; } }
 .arcade-settings { margin: auto; width: min(330px,90vw); border: 3px solid var(--line); padding: 24px; background: var(--panel); color: var(--cream); font-family: var(--hud); }
 .arcade-settings::backdrop { background: #090f20ba; }
 .arcade-settings h2 { font: 16px var(--pixel); margin: 0 0 16px; }

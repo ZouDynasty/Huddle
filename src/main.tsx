@@ -1,9 +1,9 @@
 import {createRoot} from 'react-dom/client';
-import {BrowserRouter,Routes,Route,Link,useLocation,Navigate} from 'react-router-dom';
+import {BrowserRouter,Routes,Route,useLocation,Navigate} from 'react-router-dom';
 import {useEffect,useRef,useState} from 'react';
 import '@fontsource/press-start-2p/latin-400.css';import '@fontsource/silkscreen/latin-400.css';import '@fontsource/ibm-plex-mono/latin-400.css';import './style.css';
 import {Home} from './Home';import {Solo} from './Solo';import {Multiplayer} from './Multiplayer';
-import {ArcadeControls} from './ArcadeControls';
+import {ArcadeControls} from './ArcadeControls';import {HomeButton} from './HomeButton';
 import {TeamProvider,TeamBadge} from './TeamTheme';import {Crowd} from './Crowd';import './team.css';
 function App(){
   const [sound,setSound]=useState(false),[scanlines,setScanlines]=useState(true);
@@ -14,7 +14,8 @@ function App(){
   function beep(){try{const ac=audio.current??(audio.current=new AudioContext());void ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=420;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.022,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.085);o.start();o.stop(ac.currentTime+.09)}catch{/* Audio is optional on unsupported devices. */}}
   function toggleSound(){if(!sound)beep();setSound(!sound)}
   return <div className="shell" onClick={e=>{if(sound && (e.target as Element).closest('a,button:not([aria-pressed])'))beep()}}>
-    {solo && <header><div className="navwrap"><Link className="arcbtn solo-home" to="/">Home</Link><TeamBadge/></div></header>}
+    {solo && <header><div className="navwrap"><HomeButton/><TeamBadge/></div></header>}
+    {!home && !solo && <HomeButton floating/>}
     <main className={home?`scene home${scanlines?'':' no-scanlines'}`:`scene inner ${solo?'sideline-scene':'locker-scene'}`}>
       {home?<><Crowd scene="home"/><ArcadeControls sound={sound} toggleSound={toggleSound} scanlines={scanlines} toggleScanlines={()=>setScanlines(value=>!value)}/></>:solo?<Crowd scene="sideline"/>:null}
       <Routes><Route path="/" element={<Home/>}/><Route path="/solo" element={<Solo/>}/><Route path="/multiplayer" element={<Multiplayer/>}/><Route path="*" element={<Navigate replace to="/"/>}/></Routes>
