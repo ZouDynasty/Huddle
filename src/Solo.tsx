@@ -3,7 +3,7 @@ import {PassCamera, FLIGHT_MS} from './PassCamera';
 import {scoreAnswer, soloQuestions} from './soloDemo';
 import './solo.css';
 
-function Quarterback(){const sprite=['  BBBB   ',' BBBBBW  ',' BBBSSSS ','   SSS   ',' WBBBW S ',' BBWWBSS ','  B1BB   ','  BBBB   ','  WWWW   ',' WW  WW  ',' BB   BB ','NNN   NNN'];const colors:Record<string,string>={B:'#3166bd',W:'#f6efd7',S:'#d99d69','1':'#fff',N:'#101a2c'};return <svg aria-hidden="true" viewBox="0 0 10 12" shapeRendering="crispEdges">{sprite.flatMap((line,y)=>[...line].map((s,x)=>colors[s]&&<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={colors[s]}/>))}</svg>}
+function Quarterback(){return <img className="athlete-art" src="/quarterback.png" alt=""/>}
 
 type Phase = 'question' | 'flight' | 'landed' | 'results';
 

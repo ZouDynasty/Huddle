@@ -63,6 +63,13 @@
 @keyframes leave-shot{0%,16%{opacity:1}25%,100%{opacity:0}}
 @keyframes roll-laces{0%{transform:translateY(0);opacity:1}28%{transform:translateY(4px) scaleY(.45);opacity:.8}38%,66%{opacity:0}68%{transform:translateY(-4px) scaleY(.45);opacity:0}100%{transform:none;opacity:1}}
 @keyframes spiral-wobble{from{transform:rotate(-4deg) scaleY(.92)}to{transform:rotate(4deg) scaleY(1.04)}}
+.pass-camera{--player-height:clamp(64px,15dvh,128px)}
+.pass-camera .camera-qb,.pass-camera .sack-defender{width:auto;height:var(--player-height)}
+.athlete-art,.catch-pose{height:100%;width:auto;display:block;image-rendering:pixelated}.catch-pose{position:relative}
+.caught-football{position:absolute;top:18%;left:3%;width:24%;height:10%;border:2px solid #35252b;border-radius:50%;background:linear-gradient(90deg,#b86537 18%,#f9ebcb 18% 27%,#a25531 27% 75%,#f9ebcb 75% 84%,#b86537 84%);transform:rotate(18deg)}
+.spiral-wake{display:none}.camera-arc{--hand:calc(var(--player-height)*-.77)}
+@media(prefers-reduced-motion:no-preference){.spiral-wake{position:absolute;display:block;inset:0;animation:wake-release var(--flight-time) both}.spiral-wake i{position:absolute;left:16%;top:45%;width:.36em;height:.16em;background:var(--gold);box-shadow:.22em 0 var(--cream);animation:spiral-embers 400ms linear var(--spark-delay) infinite}.spiral-wake i:nth-child(even){background:var(--cyan)}.pass-camera[data-touchdown=true] .catch-pose{animation:endzone-hop .6s ease-out 3}.camera-ball{animation:spiral-wobble 145ms ease-in-out infinite alternate}.ball-laces{animation-duration:210ms}}
+@keyframes wake-release{0%,16%,100%{opacity:0}24%,92%{opacity:1}}@keyframes spiral-embers{from{transform:translate(0,0) scale(1.2)}to{transform:translate(-3.2em,var(--scatter)) scale(.35);opacity:0}}
 @keyframes stride{50%{transform:translateY(-3px) rotate(3deg)}}
 .pass-camera[data-touchdown=true] .camera-receiver svg{animation:endzone-hop .6s ease-out 3}
 @keyframes endzone-hop{50%{transform:translateY(-2.5dvh) rotate(-8deg)}}

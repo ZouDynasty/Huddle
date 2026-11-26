@@ -54,10 +54,10 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
         <YardLines/>
       </div></div>
       <div className="flight-turf"><div className="flight-markings"><YardLines/></div></div>
-      <div className="camera-receiver"><svg viewBox="0 0 18 24" shapeRendering="crispEdges"><path fill="#101c30" d="M8 0h6v2h2v6h-2v2h2v7h-2v5h2v2h-6v-6H8v6H2v-2h3v-7H4V9h4z"/><path fill="#376cb7" d="M8 2h6v2h2v2H7V3h1zm-2 8h8v6H6z"/><path fill="#eeb985" d="M7 6h6v3H8V8H6z"/><path fill="#faf1da" d="M10 2h2v3h-2zm-4 14h8v3h-3v-1H8v2H5zm3-5h3v1h-1v3H9z"/><g className="receiver-arms"><path fill="#efba83" d="M4 9h3v5H2v-3H0V7h3v4h1z"/><path fill="#fff6de" d="M0 7h3v3H0z"/></g><g className="held-pass"><path fill="#42271e" d="M2 11h2v-1h5v1h2v3H9v1H4v-1H2z"/><path fill="#c57946" d="M3 12h7v2H3z"/><path fill="#fff3d5" d="M5 11h3v1H5z"/></g></svg></div>
+      <div className="camera-receiver"><div className="catch-pose"><img className="athlete-art" src="/receiver.png" alt=""/><span className="caught-football"/></div></div>
       <div className="camera-qb">{children}</div>
-      {yards===0 && <div className="sack-defender">{children}</div>}
-      <div className="camera-ball-track"><div className="camera-arc"><svg className="camera-ball" viewBox="0 0 28 16" shapeRendering="crispEdges"><path fill="#35252b" d="M0 6h2V4h3V2h4V0h10v2h4v2h3v2h2v4h-2v2h-3v2h-4v2H9v-2H5v-2H2v-2H0z"/><path fill="#c47845" d="M2 7h3V5h3V3h12v2h3v2h3v2h-3v2h-3v2H8v-2H5V9H2z"/><path fill="#f9ebcb" d="M6 5h2v6H6zm14 0h2v6h-2z"/><path className="ball-laces" fill="#f9ebcb" d="M10 6h8v2h-8zm1-2h2v5h-2zm4 0h2v5h-2z"/></svg></div></div>
+      {yards===0 && <div className="sack-defender"><img className="athlete-art" src="/rusher.png" alt=""/></div>}
+      <div className="camera-ball-track"><div className="camera-arc"><div className="spiral-wake">{Array.from({length:7},(_,i)=><i key={i} style={{'--spark-delay':`${-i*57}ms`,'--scatter':`${(i%3-1)*.48}em` } as CSSProperties}/>)}</div><svg className="camera-ball" viewBox="0 0 28 16" shapeRendering="crispEdges"><path fill="#35252b" d="M0 6h2V4h3V2h4V0h10v2h4v2h3v2h2v4h-2v2h-3v2h-4v2H9v-2H5v-2H2v-2H0z"/><path fill="#c47845" d="M2 7h3V5h3V3h12v2h3v2h3v2h-3v2h-3v2H8v-2H5V9H2z"/><path fill="#f9ebcb" d="M6 5h2v6H6zm14 0h2v6h-2z"/><path className="ball-laces" fill="#f9ebcb" d="M10 6h8v2h-8zm1-2h2v5h-2zm4 0h2v5h-2z"/></svg></div></div>
       {landed&&<div className="camera-pin">{yards} YD</div>}
     </div>
     </div>
