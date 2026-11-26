@@ -12,8 +12,14 @@ export function drawFieldMarkings(ctx:CanvasRenderingContext2D,w:number,h:number
     }
   }
   for(let n=-4;n<=4;n++){const text=String(50-Math.abs(n)*10),y=Math.round(touchline+.6*depth);
-    const rightmostDepth=(y+(n>0?14:0)-touchline)/depth;
-    const stripeWidth=Math.ceil(2+2*rightmostDepth+Math.abs(2*n)*w*.105/depth);
-    const x=Math.round(w/2+2*n*step(rightmostDepth))+stripeWidth+8;
-    Array.from(text).forEach((digit,index)=>numbers[digit].forEach((row,dy)=>Array.from(row).forEach((value,dx)=>{if(value==='1')ctx.fillRect(x+index*12+dx*3,y+dy*3,3,3);})));}
+    for(let row=0;row<15;row++){
+      const d=(y+row-touchline)/depth;
+      const stripeWidth=Math.ceil(2+2*d+Math.abs(2*n)*w*.105/depth);
+      const x=Math.round(w/2+2*n*step(d))+stripeWidth+8;
+      Array.from(text).forEach((digit,index)=>{
+        const bits=numbers[digit][Math.floor(row/3)];
+        for(let col=0;col<bits.length;col++) if(bits[col]==='1') ctx.fillRect(x+index*12+col*3,y+row,3,1);
+      });
+    }
+  }
 }
