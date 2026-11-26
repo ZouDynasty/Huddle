@@ -16,6 +16,13 @@
 .homecontent .boardface { background-color: var(--home-navy); outline-color: var(--home-blue); border-bottom-color: var(--home-red); }
 .homecontent .board h1 { font-size: clamp(34px, 5.2vw, 72px); margin: .12em 0 .24em; color: var(--cream); text-shadow: 0 3px var(--home-blue), 3px 6px var(--home-red); }
 .homecontent .boardface b { color: var(--red); }
+.homecontent .team-picker { border: 2px solid var(--cyan); }
+.homecontent .team-picker span { font-weight: bold; }
+.homecontent .team-picker select { min-height: 44px; background: var(--home-navy); border-color: var(--cyan); }
+@media (max-width: 520px) {
+  .homecontent .team-picker { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; padding: 8px; }
+  .homecontent .team-picker span { grid-column: 1 / -1; }
+}
 .homecontent .selection { max-width: 960px; }
 .homecontent .mode, .homecontent .mode.rival { background: var(--home-navy); }
 .homecontent .mode .cta { background: var(--home-blue); color: var(--cream); }

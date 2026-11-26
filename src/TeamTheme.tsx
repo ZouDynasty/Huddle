@@ -25,7 +25,7 @@ export function useTeam() {
 }
 export function TeamPicker() {
   const { id, selectTeam } = useTeam();
-  return <label className="team-picker"><span>Your team</span><select value={id} onChange={e => selectTeam(e.target.value)}>{teamIds.map(code => <option key={code} value={code}>{teams[code].name}</option>)}</select><i aria-hidden="true" /></label>;
+  return <label className="team-picker"><span>Select your team</span><select value={id} onChange={e => selectTeam(e.target.value)}>{teamIds.map(code => <option key={code} value={code}>{teams[code].name}</option>)}</select><i aria-hidden="true" /></label>;
 }
 export function TeamBadge() {
   const { id } = useTeam();
