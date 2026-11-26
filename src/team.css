@@ -1,3 +1,30 @@
 .team-picker + .selection{margin-top:18px}.team-picker{display:flex;align-items:center;gap:10px;margin:24px auto 0;padding:5px 10px;background:var(--ink);border:1px solid var(--line);box-shadow:3px 3px var(--ink);font:14px var(--hud);max-width:100%}.team-picker span{color:var(--cream);white-space:nowrap}.team-picker select{min-width:0;background:var(--panel);color:var(--cream);border:1px solid var(--line);padding:7px 4px}.team-picker i{width:7px;height:25px;border-block:8px solid var(--team-primary);border-bottom-color:var(--team-accent);background:var(--team-secondary)}
 .shell .mode{--edge:var(--cyan);--tint:var(--panel)}.shell .mode.rival{--edge:var(--red);--tint:var(--panel)}.shell .cta,.arcbtn,.team-code{background:var(--team-primary);color:var(--on-primary);border-color:var(--cyan)}.shell .rival .cta,.arcbtn.redbtn{background:var(--team-secondary);color:var(--on-secondary);border-color:var(--red)}.shell .boardface{outline-color:var(--red);border-bottom-color:var(--team-secondary)}.shell .solo-scoreboard span,.camera-hud>div{border-color:var(--red)}.shell .solo-team>div{border-color:var(--team-primary)}.team-code{font:12px var(--pixel);padding:9px 6px;border:2px solid var(--red)}
 .crowd{position:absolute;inset:0;pointer-events:none;z-index:-2;--size:100% 100%;--pos:center;--repeat:no-repeat}.crowd i{position:absolute;inset:0;mask:var(--mask) var(--pos)/var(--size) var(--repeat);background:var(--team-primary)}.crowd i:nth-child(2){background:var(--team-secondary)}.crowd i:nth-child(3){background:var(--team-accent)}.sideline-scene .crowd{--size:cover}.camera-panorama .crowd{z-index:auto;--size:auto 100%;--pos:center top;--repeat:repeat-x}@media(max-width:680px){.home .crowd{--size:auto 100%}.team-picker{gap:5px;padding-inline:6px;font-size:12px}}
+
+@media (min-width: 681px) {
+  .shell { min-height: 100dvh; }
+  .home { display: grid; }
+  .homecontent { min-height: 0; width: 100%; }
+  .scene.inner { min-height: 0; }
+}
+
+@media (min-width: 681px) and (max-height: 850px) {
+  .navwrap { height: 54px; }
+  footer > div { min-height: 32px; }
+  .homecontent { padding-block: clamp(10px, 2vh, 17px); }
+  .boardface { padding-block: clamp(9px, 1.8vh, 15px); }
+  .board h1 { font-size: clamp(34px, 6vh, 52px); margin-block: 10px; }
+  .home .team-picker { margin-top: 14px; }
+  .team-picker + .selection { margin-top: 12px; }
+  .selection > h2 { margin-bottom: 12px; padding-block: 8px; }
+  .mode { padding-block: 12px; }
+  .modebody { margin-block: 10px; }
+  .modebody img { width: clamp(62px, 10vh, 84px); }
+  .cta { padding-block: 12px; }
+  .homehint { margin-top: 16px; }
+  .locker-scene { padding-block: 16px; }
+  .gamepanel { padding-block: 18px; }
+  .gamepanel .back { margin-bottom: 12px; }
+  .gamepanel .slot { margin-block: 8px; padding-block: 6px; }
+}
