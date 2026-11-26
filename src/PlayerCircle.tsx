@@ -1,21 +1,28 @@
-import type {CSSProperties, ReactNode} from 'react';
+import type {ReactNode} from 'react';
+import {TeamHead, type Animal} from './TeamHead';
+import type {TeamChoice} from './teams';
 
-export type Seat = {name:string; avatar:string; team:string; status:string; ready:boolean; host?:boolean; you?:boolean} | null;
+export type Seat = {name: string; team: TeamChoice; animal: Animal; status: string; ready: boolean; host?: boolean; you?: boolean} | null;
 
-export function PlayerCircle({seats,children}:{seats:Seat[];children:ReactNode}){
-  return <div className="huddle-ring">
+const positions = ['you', 'top', 'left', 'right'] as const;
+
+export function PlayerCircle({seats, children, footer}: {seats: Seat[]; children: ReactNode; footer: ReactNode}) {
+  return <div className="huddle-diamond">
     <ul aria-label="Players in room">
-      {seats.map((seat,i)=>{
-        const angle=-135+i*(360/seats.length);
-        return <li key={i} className={seat?(seat.ready?'seat ready':'seat'):'seat open'} style={{'--angle':`${angle}deg`} as CSSProperties}>
+      {seats.slice(0, 4).map((seat, i) => {
+        const tag = seat ? (seat.team === 'NONE' ? 'FA' : seat.team) : '';
+        return <li key={positions[i]} className={`seat pos-${positions[i]}${seat ? (seat.ready ? ' ready' : '') : ' open'}`}>
           <div className="seat-inner">
-            {seat?<img src={seat.avatar} alt="" width={88} height={88}/>:<span className="seat-empty" aria-hidden="true">+</span>}
-            <span className="seat-name">{seat?seat.name:'Open seat'}{seat?.host&&<em> · HOST</em>}</span>
-            <small>{seat?`${seat.team} · ${seat.status}`:'WAITING'}</small>
+            {seat
+              ? <span className="seat-face"><TeamHead team={seat.team} animal={seat.animal} size={68}/></span>
+              : <span className="seat-empty" aria-hidden="true">+</span>}
+            <span className="seat-name">{seat ? seat.name : 'Open seat'}{seat?.host && <em> · HOST</em>}</span>
+            <small>{seat ? `${tag} · ${seat.status}` : 'WAITING'}</small>
           </div>
         </li>;
       })}
     </ul>
     <div className="huddle-center">{children}</div>
+    <div className="huddle-answer">{footer}</div>
   </div>;
 }

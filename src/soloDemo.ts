@@ -14,6 +14,8 @@ const acceptedAnswers = [
   ['Tom Brady', 'Brady'], ['Franco Harris', 'Harris'],
 ];
 
+export const correctAnswer = (question: number) => acceptedAnswers[question][0];
+
 function normalize(value: string) {
   return value.toLowerCase().replace(/^\s*the\s+/, '').replace(/[^a-z0-9]/g, '');
 }
