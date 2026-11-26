@@ -16,8 +16,9 @@ function App(){
   return <div className="shell" onClick={e=>{if(sound && (e.target as Element).closest('a,button:not([aria-pressed])'))beep()}}>
     {solo && <header><div className="navwrap"><HomeButton/><TeamBadge/></div></header>}
     {!home && !solo && <HomeButton floating/>}
-    <main className={home?`scene home${scanlines?'':' no-scanlines'}`:`scene inner ${solo?'sideline-scene':'locker-scene'}`}>
-      {home?<><Crowd scene="home"/><ArcadeControls sound={sound} toggleSound={toggleSound} scanlines={scanlines} toggleScanlines={()=>setScanlines(value=>!value)}/></>:solo?<Crowd scene="sideline"/>:null}
+    <main className={home?`scene home${scanlines?'':' no-scanlines'}`:`scene inner ${solo?'sideline-scene':'stadium-scene'}`}>
+      {home?<Crowd scene="home"/>:solo?<Crowd scene="sideline"/>:null}
+      <ArcadeControls placement={solo?'below-score':'top'} sound={sound} toggleSound={toggleSound} scanlines={scanlines} toggleScanlines={()=>setScanlines(value=>!value)}/>
       <Routes><Route path="/" element={<Home/>}/><Route path="/solo" element={<Solo/>}/><Route path="/multiplayer" element={<Multiplayer/>}/><Route path="*" element={<Navigate replace to="/"/>}/></Routes>
     </main></div>;
 }

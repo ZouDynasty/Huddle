@@ -76,3 +76,36 @@
   .gamepanel .back { margin-bottom: 12px; }
   .gamepanel .slot { margin-block: 8px; padding-block: 6px; }
 }
+
+.scene.stadium-scene { background: #28403a url('/stadium.png') center/cover no-repeat; image-rendering: pixelated; }
+.stadium-scene:before { background: linear-gradient(180deg, #0a102633 0%, #0a1026a8 70%, #071522d0 100%); }
+.stadium-scene .gamepanel { background: #0d1628ee; }
+@media (min-width: 681px) and (max-height: 850px) { .stadium-scene { padding-block: 16px; } }
+
+.arcade-controls.below-score { top: 104px; right: clamp(14px, 2vw, 24px); }
+@media (max-width: 680px) { .arcade-controls.below-score { top: 84px; right: 8px; } }
+
+.huddle-ring { position: relative; width: min(460px, 100%); height: 350px; margin: 8px auto 4px; }
+.huddle-ring ul { list-style: none; margin: 0; padding: 0; }
+.huddle-center { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 132px; height: 132px; border-radius: 50%; display: grid; place-content: center; gap: 4px; text-align: center; background: #1f5a34; border: 4px solid #e8eef4; box-shadow: 0 0 0 4px #0a1121, inset 0 0 0 6px #2a6d40; }
+.huddle-center small { font: 10px var(--hud); color: #d6e5d9; letter-spacing: 1px; }
+.huddle-center b { font: 16px var(--pixel); color: var(--gold); }
+.huddle-count { font: 40px var(--pixel); color: var(--gold); }
+.huddle-ring .seat { position: absolute; left: calc(50% + cos(var(--angle)) * 37%); top: calc(50% + sin(var(--angle)) * 34%); translate: -50% -50%; width: 128px; }
+.seat-inner { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.seat img, .seat-empty { width: 72px; height: 72px; border-radius: 50%; border: 4px solid #586c86; box-shadow: 3px 3px #0a1121; image-rendering: pixelated; object-fit: cover; background: #18253a; }
+.seat.ready img { border-color: var(--team-primary); outline: 2px solid var(--team-accent); outline-offset: 1px; }
+.seat-empty { display: grid; place-items: center; border-style: dashed; color: #7d8fa5; font: 22px var(--pixel); box-shadow: none; }
+.seat-name { font: 12px var(--pixel); color: var(--cream); }
+.seat-name em { font-style: normal; color: var(--gold); }
+.seat small { font: 10px var(--hud); color: #a8b9ce; letter-spacing: 1px; }
+.seat.ready small { color: var(--cyan); }
+.seat.open .seat-name { color: #7d8fa5; }
+.huddle-ring + .actionrow { margin-top: 12px; }
+@media (max-width: 520px) {
+  .huddle-ring { height: 320px; }
+  .huddle-center { width: 104px; height: 104px; }
+  .huddle-ring .seat { width: 96px; }
+  .seat img, .seat-empty { width: 56px; height: 56px; }
+  .seat-name { font-size: 10px; }
+}
