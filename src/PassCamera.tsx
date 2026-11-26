@@ -43,13 +43,7 @@ export function PassCamera({yards,total,question,count,landed,children}:Props){
   },[distance,yards]);
   return createPortal(<dialog ref={dialog} className="pass-camera" data-sack={yards===0} data-caught={landed} data-complete={landed && yards>0} data-touchdown={touchdown} style={vars} aria-label={yards===0?'Quarterback sack replay':'Downfield pass camera'} onCancel={e=>e.preventDefault()}>
     <div ref={scene} className="tracking-shot" aria-hidden="true">
-    <div className="camera-panorama" aria-hidden="true"><Crowd scene="sideline"/></div>
-    <div className="stadium-fans" data-cheering={landed} aria-hidden="true">
-      {Array.from({length:32},(_,i)=><svg key={i} viewBox="0 0 14 16" shapeRendering="crispEdges" style={{'--delay':`${(i%8)*48}ms`,color:['var(--team-primary)','var(--team-secondary)','var(--team-accent)'][i%3]} as CSSProperties}>
-        <g fill={['#e8b98b','#b47c54','#ca9669'][i%3]}><path d="M5 3h5v5H5z"/><g className="fan-arms"><path d="M0 3h2v3h2v3H2V7H0zm12 0h2v4h-2v2h-2V6h2z"/></g></g>
-        <path fill="#252f41" d="M5 2h5v2H5zm-1 9h7v5H8v-3H7v3H4z"/><path fill="currentColor" d="M4 8h7v5H4zM3 8h2v3H3zm7 0h2v3h-2z"/>
-      </svg>)}
-    </div>
+    <div className="camera-panorama" aria-hidden="true"><Crowd scene="sideline" cheering={landed}/></div>
     <div className="camera-world" aria-hidden="true">
       <div className="camera-turf"><div className="playing-field">
         <YardLines/>
