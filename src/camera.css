@@ -63,7 +63,9 @@
 @keyframes leave-shot{0%,16%{opacity:1}25%,100%{opacity:0}}
 @keyframes roll-laces{0%{transform:translateY(0);opacity:1}28%{transform:translateY(4px) scaleY(.45);opacity:.8}38%,66%{opacity:0}68%{transform:translateY(-4px) scaleY(.45);opacity:0}100%{transform:none;opacity:1}}
 @keyframes spiral-wobble{from{transform:rotate(-4deg) scaleY(.92)}to{transform:rotate(4deg) scaleY(1.04)}}
-.pass-camera{--player-height:clamp(64px,15dvh,128px)}
+.pass-camera{--player-height:clamp(46px,9.8dvh,88px)}
+.camera-ball{width:calc(var(--player-height)*.38)}
+.camera-qb::before,.camera-receiver::before,.sack-defender::before{content:'';position:absolute;z-index:-1;inset:auto 4% -1% 5%;height:7%;background:#234e4599;clip-path:polygon(0 30%,15% 30%,15% 0,78% 0,78% 18%,100% 18%,100% 70%,86% 70%,86% 100%,13% 100%,13% 78%,0 78%)}
 .pass-camera .camera-qb,.pass-camera .sack-defender{width:auto;height:var(--player-height)}
 .athlete-art,.catch-pose{height:100%;width:auto;display:block;image-rendering:pixelated}.catch-pose{position:relative}
 .caught-football{position:absolute;top:18%;left:3%;width:24%;height:10%;border:2px solid #35252b;border-radius:50%;background:linear-gradient(90deg,#b86537 18%,#f9ebcb 18% 27%,#a25531 27% 75%,#f9ebcb 75% 84%,#b86537 84%);transform:rotate(18deg)}
