@@ -1,0 +1,90 @@
+.scene.sideline-scene{background:#406c54 url('/sideline.png') center/cover no-repeat}.scene.locker-scene{background:#242132 url('/locker-room.png') center/cover no-repeat}.sideline-scene .play-call{margin:4px 0 16px}.sideline-scene .gamepanel{background:#101a2cf5}.sideline-scene:before{background:linear-gradient(0deg,#0a251d55,transparent 70%)}.locker-scene:before{background:#0d102d30}
+.pass-camera[open]{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:#477e50;color:var(--cream);image-rendering:pixelated}.pass-camera::backdrop{background:#19281e}.camera-panorama{position:absolute;inset:0 -100vw 0 0;background:url('/sideline.png') center top / auto 100% repeat-x;animation:pano var(--flight-time) linear both}.camera-world{position:absolute;inset:0 auto 0 0;width:375vw;animation:track-world var(--flight-time) linear both}.camera-line{position:absolute;top:58%;bottom:0;border-left:3px solid #f1f3cc9e}.camera-line span{position:absolute;bottom:20%;left:0;transform:translateX(-50%);font:clamp(18px,2.76vw,43px) var(--pixel);color:#fff8d5;text-shadow:2px 3px #416547;font-weight:700}.camera-line.minor{top:75%;bottom:22%;border-color:#f1f3ccaa}.camera-qb{position:absolute;bottom:27%;left:16vw;width:clamp(40px,7vh,80px);transform-origin:bottom center;animation:camera-throw var(--flight-time) linear both}.camera-ball-track{position:absolute;left:16vw;bottom:27%;animation:track-ball var(--flight-time) linear both}.camera-arc{animation:camera-arc var(--flight-time) both}.camera-arc::before{content:'';position:absolute;right:84%;top:44%;width:75%;height:4px;background:linear-gradient(90deg,transparent,#ffda83);box-shadow:-7px 6px 0 -1px #fff4d977;opacity:0;animation:pass-streak var(--flight-time) linear both}.camera-ball{position:relative;display:block;width:clamp(40px,5vw,74px);filter:drop-shadow(2px 3px 0 #2b231b77)}.camera-pin{position:absolute;bottom:21%;left:calc(16vw + var(--travel));padding:5px 8px;color:#191922;background:var(--gold);font:14px var(--hud)}.camera-hud{position:absolute;inset:clamp(12px,3vw,36px) clamp(12px,4vw,52px) auto;display:flex;justify-content:space-between}.camera-hud>div,.camera-call{background:#0c172cf5;border:2px solid #60758a;box-shadow:3px 4px #091424;padding:10px 14px}.camera-hud small,.camera-call small{display:block;font:clamp(14px,1.44vw,17px) var(--hud);color:var(--cyan);margin-bottom:5px}.camera-hud b{font:clamp(14px,1.92vw,24px) var(--pixel);font-weight:700}.camera-call{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;text-align:center;padding:12px 18px}.camera-call strong{display:block;color:var(--gold);font:clamp(16px,2.76vw,35px) var(--pixel);font-weight:700}
+@keyframes camera-throw{0%,32%,100%{transform:translateX(-60%)}11%{transform:translateX(-80%) rotate(-29deg)}17%{transform:translateX(-38%) rotate(21deg)}24%{transform:translateX(-44%) rotate(12deg)}}
+@keyframes pass-streak{0%,16%,70%,100%{opacity:0}20%,58%{opacity:.9}}
+@keyframes track-world{0%,16%{transform:translateX(0)}100%{transform:translateX(var(--follow))}}@keyframes pano{0%,16%{transform:translateX(0)}100%{transform:translateX(var(--parallax))}}@keyframes track-ball{0%,16%{transform:translateX(0)}86%,100%{transform:translateX(var(--travel))}}@keyframes camera-arc{
+  0%{transform:translate(-50%,-4vh) rotate(-20deg)}
+  11%{transform:translate(-72%,-5vh) rotate(-42deg)}
+  16%{transform:translate(-50%,-5vh) rotate(-32deg);animation-timing-function:ease-out}
+  41%{transform:translate(-50%,-43dvh) rotate(-3deg);animation-timing-function:ease-in}
+  85.99%{opacity:1}
+  86%,100%{transform:translate(-50%,calc(-2.5dvh - var(--player-height)*.45)) rotate(15deg) scale(.55);opacity:0}
+}
+.solo-team img{width:clamp(28px,5vw,44px);height:auto;image-rendering:pixelated}.solo-team{display:flex;flex-direction:row-reverse;align-items:center;gap:8px;margin-inline-start:auto;text-align:right;text-transform:uppercase}.solo-team>div{padding-inline-end:10px;border-inline-end:4px solid #b83350}.solo-team small{display:block;font:14px var(--hud);color:var(--cyan)}.solo-team strong{display:block;margin-top:4px;color:var(--cream);font:clamp(14px,1.2vw,17px)/1.3 var(--pixel);font-weight:700}
+.pass-camera{--goal:calc(100vw / 12);--player-height:clamp(44px,10dvh,84px)}
+.camera-panorama,.camera-world{inset:0;width:100%;animation:none}
+.stadium-fans{position:absolute;inset:auto 0 53%;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none}
+.stadium-fans svg{width:min(2.6vw,2.9dvh);overflow:visible}.fan-arms{transform:translateY(3px) scaleX(.74);transform-origin:center}
+.stadium-fans[data-cheering=true] .fan-arms{transform:none}
+@media(prefers-reduced-motion:no-preference){.stadium-fans[data-cheering=true] svg{animation:stand-cheer 540ms steps(4) var(--delay) 2}.stadium-fans[data-cheering=true] .fan-arms{animation:pump-arms 540ms steps(2) var(--delay) 2}}
+.pass-camera[data-sack=true] :is(.camera-ball-track,.camera-receiver,.camera-pin,.flight-turf){display:none}
+.pass-camera[data-sack=true] :is(.camera-hud,.camera-call){animation:none}
+.pass-camera[data-sack=true] .camera-qb{position:absolute;left:var(--goal);bottom:27%;transform-origin:15% 100%;transform:translateX(-50%) rotate(-90deg);animation:qb-sacked var(--flight-time) ease-in both}
+@keyframes qb-sacked{0%,40%{transform:translateX(-50%)}52%{transform:translateX(-50%) rotate(-8deg)}58%{transform:translateX(-50%) rotate(-4deg)}74%{transform:translateX(-50%) rotate(-90deg)}79%{transform:translateX(-50%) translateY(-6%) rotate(-84deg)}86%,100%{transform:translateX(-50%) rotate(-90deg)}}
+@keyframes stand-cheer{0%,100%{transform:none}42%{transform:translateY(-.85dvh)}}@keyframes pump-arms{0%,100%{transform:translateY(2px)}42%{transform:translateY(-1px)}}
+.camera-call{bottom:auto;top:42%;transform:translate(-50%,-50%)}
+.camera-action{position:absolute;left:50%;top:calc(42% + clamp(52px,8dvh,72px));transform:translateX(-50%);z-index:5}.camera-action .arcbtn{margin:0;min-width:180px;font-size:20px;animation:action-in .3s ease-out both}
+@keyframes action-in{from{opacity:0;transform:translateY(6px)}}
+.camera-turf{position:absolute;inset:57% 0 0;background:repeating-linear-gradient(135deg,var(--team-jersey) 0 10px,color-mix(in srgb,var(--team-jersey),#000 22%) 10px 20px);border-block:4px solid var(--team-secondary);box-shadow:inset 0 -6px 0 var(--team-accent)}
+.pass-camera[open]{background:color-mix(in srgb,#477e50,var(--team-jersey) 22%)}.pass-camera::backdrop{background:color-mix(in srgb,#19281e,var(--team-jersey) 35%)}
+.playing-field{box-shadow:-4px 0 0 var(--team-secondary),4px 0 0 var(--team-secondary)}
+.yard-stripe span,.flight-markings .yard-stripe span{background:var(--team-jersey)!important;color:var(--on-jersey)!important;outline:2px solid var(--team-secondary)}
+.stadium-fans svg{filter:saturate(1.3)}
+.camera-panorama::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--team-jersey),color-mix(in srgb,var(--team-jersey),var(--team-secondary) 40%));mix-blend-mode:color;opacity:.55}
+.qb-sprite{--jersey:var(--team-jersey);--jersey-light:color-mix(in srgb,var(--team-jersey),#fff 32%);--jersey-dark:color-mix(in srgb,var(--team-jersey),#000 38%)}
+.playing-field{position:absolute;inset:0 var(--goal);background:repeating-linear-gradient(90deg,#35744e 0 5%,#397953 5% 10%)}
+.playing-field::before,.playing-field::after{content:'';position:absolute;inset:44% 0 auto;height:4%;background:repeating-linear-gradient(90deg,#f5f0d6 0 1px,transparent 1px 1%)}
+.playing-field::after{top:55%}.yard-stripe{position:absolute;inset-block:0;border-left:2px solid #f0edd1cc}.yard-stripe span{position:absolute;bottom:16%;transform:translateX(-50%);font:clamp(14px,1.92vw,26px) var(--pixel);color:#fff9dc;background:#377651;padding:2px;font-weight:700}
+.camera-qb,.camera-ball-track{left:var(--goal)}.camera-ball{width:clamp(26px,3.5vw,50px)}.camera-pin{left:calc(var(--goal) + var(--travel));transform:translateX(-50%)}
+.camera-receiver{position:absolute;bottom:27%;left:calc(var(--goal) + var(--travel));height:var(--player-height);animation:receive var(--flight-time) both}.camera-receiver svg{display:block;height:100%}.receiver-arms{transform-origin:6px 11px;animation:reach var(--flight-time) both}.held-pass{animation:secure-pass var(--flight-time) steps(1,end) both}
+@keyframes receive{0%,55%{transform:translate(-160%,0)}77%{transform:translate(-45%,0)}86%{transform:translate(-22%,-2.5dvh)}97%,100%{transform:translate(-22%,0)}}
+@keyframes reach{0%,67%,100%{transform:rotate(-24deg)}81%,86%{transform:rotate(28deg)}}
+@keyframes secure-pass{0%{opacity:0}86%,100%{opacity:1}}
+.pass-camera{--catch:var(--route)}
+.camera-receiver{left:var(--goal);transform:translateX(-22%);animation:short-route var(--flight-time) linear both}
+.camera-ball-track{animation:short-pass var(--flight-time) linear both}.camera-arc{animation:screen-arc var(--flight-time) linear both}
+@keyframes short-route{from{transform:translateX(calc(-22% + 2vw))}to{transform:translateX(calc(-22% + var(--catch)))}}
+@keyframes short-pass{0%,16%{transform:none}100%{transform:translateX(var(--catch))}}
+.tracking-shot{position:absolute;inset:0;transform-origin:0 64%}.tracking-shot .yard-stripe span{bottom:33%}
+.camera-arc{--hand:calc(var(--player-height) * -.5);--apex:clamp(5dvh,calc(5dvh + var(--route) * .15),15dvh)}
+@keyframes screen-arc{
+  0%,16%{transform:translate(-50%,calc(50% + var(--hand))) rotate(-24deg) scale(.67);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+  58%{transform:translate(-50%,calc(50% + var(--hand) - var(--apex))) rotate(0deg) scale(.82);animation-timing-function:cubic-bezier(.333,0,.667,.333)}
+  100%{transform:translate(-50%,calc(50% + var(--hand))) rotate(24deg) scale(.6)}
+}
+.held-pass{animation:none;opacity:0}.pass-camera[data-caught=true] .camera-ball-track{visibility:hidden}.pass-camera[data-complete=true] .held-pass{opacity:1}
+.flight-turf{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 260ms;background-color:#35744e;background-image:repeating-linear-gradient(90deg,#ebeed1cf 0 1.4px,transparent 1.4px calc(100vw / 24)),repeating-linear-gradient(90deg,#ffffff06 0 calc(100vw / 24),transparent calc(100vw / 24) calc(100vw / 12)),repeating-linear-gradient(0deg,transparent 0 3px,#173d2914 3px 4px)}
+.flight-markings{position:absolute;inset:0 var(--goal);z-index:1}.flight-markings .yard-stripe{border:0}.flight-markings .yard-stripe span{top:69%;bottom:auto;padding:0 .13em;background:#377650;font-size:clamp(14px,1.3vw,17px);line-height:1;color:#f3efd6}.flight-markings .yard-stripe span::before{content:attr(data-number);position:absolute;inset:auto 0 14dvh;text-align:center;background:inherit;transform:rotate(180deg)}
+.flight-turf::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#e3e7cfab 0 1px,transparent 1px calc(100vw / 120));mask-image:repeating-linear-gradient(0deg,transparent 0 10dvh,#000 10dvh 10.8dvh)}
+.pass-camera[data-sack=false][data-caught=false] .camera-receiver{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .pass-camera[data-sack=false][data-caught=false] .flight-turf{animation:isolate-ball var(--flight-time) linear both}
+  .pass-camera[data-sack=false][data-caught=false] :is(.camera-qb,.camera-hud,.camera-call){animation:leave-shot var(--flight-time) linear both}
+  .pass-camera[data-sack=false][data-caught=false] .camera-qb{animation:camera-throw var(--flight-time) linear both,leave-shot var(--flight-time) linear both}
+  .camera-ball{animation:spiral-wobble 280ms ease-in-out infinite alternate}
+  .ball-laces{animation:roll-laces 280ms linear infinite;transform-origin:14px 8px}
+}
+@keyframes isolate-ball{0%,16%{opacity:0}28%,100%{opacity:1}}
+@keyframes leave-shot{0%,16%{opacity:1}25%,100%{opacity:0}}
+@keyframes roll-laces{0%{transform:translateY(0);opacity:1}28%{transform:translateY(4px) scaleY(.45);opacity:.8}38%,66%{opacity:0}68%{transform:translateY(-4px) scaleY(.45);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spiral-wobble{from{transform:rotate(-4deg) scaleY(.92)}to{transform:rotate(4deg) scaleY(1.04)}}
+.pass-camera{--player-height:clamp(46px,9.8dvh,88px)}
+.camera-ball{width:calc(var(--player-height)*.38)}
+.camera-qb::before,.camera-receiver::before{content:'';position:absolute;z-index:-1;inset:auto 4% -1% 5%;height:7%;background:#234e4599;clip-path:polygon(0 30%,15% 30%,15% 0,78% 0,78% 18%,100% 18%,100% 70%,86% 70%,86% 100%,13% 100%,13% 78%,0 78%)}
+.pass-camera{--art-px:calc(var(--player-height) / 44)}
+.pass-camera .camera-qb{width:auto}
+.pass-camera .camera-qb{height:calc(var(--art-px) * 40)}
+.pass-camera .camera-receiver{height:calc(var(--art-px) * 41)}
+.athlete-art,.catch-pose{height:100%;width:auto;display:block;image-rendering:pixelated}.athlete-art{filter:saturate(.86) brightness(.94) contrast(1.04)}.catch-pose{position:relative}
+.caught-football{position:absolute;top:18%;left:3%;width:24%;height:10%;border:2px solid #35252b;border-radius:50%;background:linear-gradient(90deg,#b86537 18%,#f9ebcb 18% 27%,#a25531 27% 75%,#f9ebcb 75% 84%,#b86537 84%);transform:rotate(18deg)}
+.spiral-wake{display:none}.camera-arc{--hand:calc(var(--player-height)*-.77)}
+@media(prefers-reduced-motion:no-preference){.spiral-wake{position:absolute;display:block;inset:0;animation:wake-release var(--flight-time) both}.spiral-wake i{position:absolute;left:16%;top:45%;width:.36em;height:.16em;background:var(--gold);box-shadow:.22em 0 var(--cream);animation:spiral-embers 400ms linear var(--spark-delay) infinite}.spiral-wake i:nth-child(even){background:var(--cyan)}.pass-camera[data-touchdown=true] .catch-pose{animation:endzone-hop .6s ease-out 3}.camera-ball{animation:spiral-wobble 145ms ease-in-out infinite alternate}.ball-laces{animation-duration:210ms}}
+@keyframes wake-release{0%,16%,100%{opacity:0}24%,92%{opacity:1}}@keyframes spiral-embers{from{transform:translate(0,0) scale(1.2)}to{transform:translate(-3.2em,var(--scatter)) scale(.35);opacity:0}}
+@keyframes stride{50%{transform:translateY(-3px) rotate(3deg)}}
+.pass-camera[data-touchdown=true] .camera-receiver svg{animation:endzone-hop .6s ease-out 3}
+@keyframes endzone-hop{50%{transform:translateY(-2.5dvh) rotate(-8deg)}}
+.pass-camera[data-touchdown=true] .camera-call{border-color:var(--gold);box-shadow:4px 5px #071424,0 0 24px #deb65360;animation:td-pop .45s ease-out both}
+@keyframes td-pop{from{transform:translate(-50%,-50%) scale(.8)}65%{transform:translate(-50%,-50%) scale(1.08)}}
+.endzone-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}.endzone-confetti i{position:absolute;top:-12px;width:6px;height:10px;animation:confetti-drop 2.2s ease-in both}
+@keyframes confetti-drop{to{transform:translate(16px,105dvh) rotate(240deg)}}
+@media(prefers-reduced-motion:reduce){.pass-camera *, .pass-camera *::before{animation:none!important}.camera-receiver{transform:translateX(calc(2vw - 22%))}.pass-camera[data-complete=true] .camera-receiver{transform:translateX(calc(var(--travel) - 22%))}.camera-ball-track,.endzone-confetti{display:none}}

@@ -1,10 +1,25 @@
 import {createRoot} from 'react-dom/client';
-import {BrowserRouter,Routes,Route,NavLink,Link,useLocation,Navigate} from 'react-router-dom';
+import {BrowserRouter,Routes,Route,useLocation,Navigate} from 'react-router-dom';
 import {useEffect,useRef,useState} from 'react';
-import {Volume2,VolumeX,Gamepad2,Radio} from 'lucide-react';
-import '@fontsource/press-start-2p/latin-400.css';import '@fontsource/silkscreen/latin-400.css';import '@fontsource/ibm-plex-mono/latin-400.css';import './style.css';
+import '@fontsource/graduate/latin-400.css';import '@fontsource/barlow-condensed/latin-500.css';import '@fontsource/barlow-condensed/latin-600.css';import '@fontsource/barlow-condensed/latin-700.css';import './style.css';
 import {Home} from './Home';import {Solo} from './Solo';import {Multiplayer} from './Multiplayer';
-function Ball(){return <svg aria-hidden="true" viewBox="0 0 24 18" width="40" shapeRendering="crispEdges"><g transform="rotate(-28 12 9)"><path fill="#f7eabb" d="M1 7h2V5h3V3h11v2h4v2h2v4h-2v2h-4v2H6v-2H3v-2H1z"/><path fill="#bc5938" d="M5 6h2V4h9v2h3v6h-3v2H7v-2H5z"/><path fill="#663c37" d="M6 10h13v2h-3v2H7z"/><path stroke="#fff4d0" d="M8 8h8m-6-2v4m3-4v4"/></g></svg>}
-function App(){const [sound,setSound]=useState(false);const audio=useRef<AudioContext|null>(null);const loc=useLocation();useEffect(()=>{window.scrollTo(0,0)},[loc.pathname]);function beep(){try{const ac=audio.current??(audio.current=new AudioContext());void ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=420;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.022,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.085);o.start();o.stop(ac.currentTime+.09)}catch{/* Audio is optional on unsupported devices. */}}
-return <div className="shell" onClick={e=>{if(sound && (e.target as HTMLElement).closest('a,button'))beep()}}><header><div className="navwrap"><Link className="brand" to="/"><Ball/><span>GRIDIRON <b>TRIVIA</b></span></Link><nav aria-label="Main navigation">{[['/','Arcade'],['/solo','Solo'],['/multiplayer','Multiplayer']].map(([p,n])=><NavLink key={p} end to={p}>{n}</NavLink>)}</nav><button className="sound" aria-label={sound?'Mute arcade sounds':'Enable arcade sounds'} aria-pressed={sound} onClick={()=>{if(!sound)beep();setSound(!sound)}}>{sound?<Volume2 size={17}/>:<VolumeX size={17}/>}<span>SOUND {sound?'ON':'OFF'}</span></button></div></header><main className={loc.pathname==='/'?'scene home':'scene inner'}><Routes><Route path="/" element={<Home/>}/><Route path="/solo" element={<Solo/>}/><Route path="/multiplayer" element={<Multiplayer/>}/><Route path="*" element={<Navigate replace to="/"/>}/></Routes></main><footer><div><span><i className="online"/> SYSTEM ONLINE</span><span className="footmid"><Gamepad2 size={15}/> GRIDIRON ARCADE SYSTEM</span><span><Radio size={14}/> BUILD 1.0</span></div></footer></div>}
-createRoot(document.getElementById('root')!).render(<BrowserRouter><App/></BrowserRouter>);
+import {ArcadeControls} from './ArcadeControls';import {HomeButton} from './HomeButton';
+import {TeamProvider,TeamBadge} from './TeamTheme';import {Crowd} from './Crowd';import './team.css';
+function App(){
+  const [sound,setSound]=useState(false),[scanlines,setScanlines]=useState(true);
+  const audio=useRef<AudioContext|null>(null);
+  const {pathname}=useLocation();
+  const home=pathname==='/',solo=pathname.startsWith('/solo');
+  useEffect(()=>{window.scrollTo(0,0)},[pathname]);
+  function beep(){try{const ac=audio.current??(audio.current=new AudioContext());void ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=420;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.022,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.085);o.start();o.stop(ac.currentTime+.09)}catch{/* Audio is optional on unsupported devices. */}}
+  function toggleSound(){if(!sound)beep();setSound(!sound)}
+  return <div className="shell" onClick={e=>{if(sound && (e.target as Element).closest('a,button:not([aria-pressed])'))beep()}}>
+    {solo && <header><div className="navwrap"><HomeButton/><TeamBadge/></div></header>}
+    {!home && !solo && <HomeButton floating/>}
+    <main className={home?`scene home${scanlines?'':' no-scanlines'}`:`scene inner ${solo?'sideline-scene':'stadium-scene'}`}>
+      {home?<Crowd scene="home"/>:solo?<Crowd scene="sideline"/>:null}
+      <ArcadeControls placement={solo?'below-score':'top'} sound={sound} toggleSound={toggleSound} scanlines={scanlines} toggleScanlines={()=>setScanlines(value=>!value)}/>
+      <Routes><Route path="/" element={<Home/>}/><Route path="/solo" element={<Solo/>}/><Route path="/multiplayer" element={<Multiplayer/>}/><Route path="*" element={<Navigate replace to="/"/>}/></Routes>
+    </main></div>;
+}
+createRoot(document.getElementById('root')!).render(<TeamProvider><BrowserRouter><App/></BrowserRouter></TeamProvider>);
