@@ -1,0 +1,8 @@
+# Lint config for the Python ETL in scripts/nfl_data. Run: .venv/bin/ruff check scripts
+line-length = 120
+extend-exclude = ["frontend", "node_modules", ".venv", "data"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# Long SQL strings are kept on one line for readability.
+ignore = ["E501"]

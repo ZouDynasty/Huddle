@@ -1,14 +1,14 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 
 # production
-/build
+build
 
 # debug
 npm-debug.log*
@@ -25,3 +25,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# env files: never commit credentials, but DO commit the template
+!.env.example
+
+# python (ETL in scripts/nfl_data)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# generated NFL datasets (re-create with scripts/nfl_data/download.py + transform.py)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.parquet
+
+# tooling / OS
+.ruff_cache/
+.DS_Store

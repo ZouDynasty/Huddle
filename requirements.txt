@@ -1,0 +1,8 @@
+# Python ETL dependencies (see scripts/nfl_data/README.md)
+nflreadpy>=0.1.5
+polars>=1.0
+pyarrow>=15          # Parquet <-> pandas bridge used by nflreadpy
+psycopg[binary]>=3.2 # PostgreSQL driver (COPY support)
+python-dotenv>=1.0
+pytest>=8            # validation / unit tests
+ruff>=0.6
