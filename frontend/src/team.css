@@ -126,6 +126,12 @@
 
 .huddle-center { grid-area: center; align-self: center; max-height: 100%; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .huddle-answer { grid-area: answer; }
+/* In-game: pack the players tightly around the football, near the top, so the question gets the remaining height. */
+@media (min-width: 861px) {
+  .huddle-diamond:has(.stage-potato) { grid-template-columns: 140px 280px 140px; grid-template-rows: auto auto auto auto; grid-template-areas: ". top ." "left center right" ". you ." "answer answer answer"; justify-content: center; align-content: start; gap: 0 8px; padding-top: 4px; }
+  .huddle-diamond:has(.stage-potato) .huddle-answer { margin-top: 18px; width: min(600px, 100%); justify-self: center; }
+  .huddle-diamond:has(.stage-potato) .answer-question { font-size: 18px; }
+}
 .answer-row { display: flex; gap: 10px; }
 .answer-question { margin: 0; padding: 2px 4px 0; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.45; color: var(--cream); text-wrap: pretty; }
 .answer-question span { font: 14px var(--hud); letter-spacing: 2px; color: var(--gold); }
@@ -161,7 +167,7 @@
 @keyframes boom-bit { 0% { translate: 0 0; opacity: 1; } 100% { translate: var(--dx) var(--dy); opacity: 0; rotate: 180deg; } }
 .boom-word { position: relative; font: 41px var(--pixel); color: var(--gold); text-shadow: 4px 4px 0 #8f1d10, -2px -2px 0 #0a1121; animation: boom-word .6s steps(4) both .15s;font-weight:700}
 @keyframes boom-word { 0% { scale: .2; opacity: 0; } 70% { scale: 1.25; opacity: 1; } 100% { scale: 1; } }
-.boom-card { display: flex; align-items: center; gap: 14px; padding: 8px 12px; background: #0b1326e6; border: 3px solid #ff6a2a; box-shadow: 0 0 0 3px #0a1121; }
+.boom-card { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; max-width: 100%; box-sizing: border-box; padding: 8px 12px; background: #0b1326e6; border: 3px solid #ff6a2a; box-shadow: 0 0 0 3px #0a1121; }
 .boom-card p { margin: 0; font-size: 14px; color: #c6d2e0; }
 .boom-card b { color: var(--cream); }
 .boom-card .arcbtn { margin: 0; }
