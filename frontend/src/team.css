@@ -213,6 +213,11 @@
 .boom-card .arcbtn { margin: 0; }
 .potato-feedback { margin: 0; padding: 4px 10px; font-size: 14px; line-height: 1.5; color: #ffb3a0; background: #0a1121cc; }
 .potato-feedback.ok { color: var(--cyan); }
+.answer-correct { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; min-width: 0; font: 600 15px/1.3 var(--text); color: #9aabbd; }
+.answer-correct span:first-child, .answer-correct b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.answer-correct b { color: var(--cream); font-weight: 600; }
+.answer-miss { margin: 0 0 8px; font: 600 15px/1.3 var(--text); color: #ffb3a0; }
+.answer-bar .answer-correct, .answer-bar .answer-miss { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .potato-ball, .spark, .potato-arrow, .seat.holding .seat-face, .seat.life-lost .seat-face, .seat.life-lost .seat-lives i, .seat.life-lost .seat-meta::after, .seat.dying .seat-face, .seat.out .seat-face, .seat-typing i { animation: none; } .potato-arrow { transition: none; } }
 .answer-bar { display: flex; flex-direction: column; gap: 8px; padding: 8px; background: color-mix(in srgb, var(--team-bright) 24%, #0b1326e6); border: 3px solid var(--team-bright); box-shadow: 0 0 0 3px #0a1121, 4px 5px #0a112199; width: 100%; box-sizing: border-box; }
 .answer-bar[data-play] { gap: 8px; padding: clamp(12px, 1.6vw, 20px); min-height: 0; max-height: 100%; overflow: hidden; }

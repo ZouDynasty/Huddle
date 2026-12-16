@@ -67,7 +67,7 @@ const bank: Question[] = [
 
 export const soloQuestions: readonly string[] = bank.map(q => q.prompt);
 
-const SUFFIXES = new Set(['jr', 'sr', 'ii', 'iii']);
+const SUFFIXES = new Set(['jr', 'junior', 'sr', 'senior', 'ii', 'iii', 'iv', 'v']);
 
 /** Lowercase, drop accents / punctuation / a leading "the", so "O.J. Simpson" == "oj simpson". */
 function normalize(value: string) {
@@ -75,7 +75,21 @@ function normalize(value: string) {
 }
 
 const squash = (value: string) => normalize(value).replace(/ /g, '');
-const surname = (name: string) => normalize(name).split(' ').filter(part => !SUFFIXES.has(part)).at(-1) ?? '';
+
+/** Drop a trailing Jr / Sr / II / III / IV. The suffix is not a different player. */
+function stripSuffix(value: string) {
+  const parts = normalize(value).split(' ').filter(Boolean);
+  while (parts.length > 1 && SUFFIXES.has(parts[parts.length - 1])) parts.pop();
+  return parts.join(' ');
+}
+
+const bareSquash = (value: string) => stripSuffix(value).replace(/ /g, '');
+const surname = (name: string) => stripSuffix(name).split(' ').at(-1) ?? '';
+
+/** True when two spellings are the same player once a suffix is ignored. */
+export function sameName(typed: string, matched: string) {
+  return bareSquash(typed) === bareSquash(matched);
+}
 
 function distance(a: string, b: string) {
   let row = Array.from({length: b.length + 1}, (_, i) => i);
@@ -87,7 +101,7 @@ function distance(a: string, b: string) {
   return row[b.length];
 }
 
-export type Judgement = {yards: number; matched: string | null};
+export type Judgement = {yards: number; matched: string | null; corrected: boolean};
 
 /** Canonical key for unique-answer checks (multiplayer rounds). */
 export const answerKey = (name: string) => squash(name);
@@ -108,19 +122,22 @@ export function pickUnusedAnswer(question: number, usedKeys: readonly string[]):
  * given the least generous yardage, so guessing a surname never beats naming the person.
  */
 export function judge(answer: string, question: number): Judgement {
-  const input = squash(answer);
-  if (input.length < 2) return {yards: 0, matched: null};
+  const typed = stripSuffix(answer);
+  const input = typed.replace(/ /g, '');
+  if (input.length < 2) return {yards: 0, matched: null, corrected: false};
   const entries = bank[question].entries;
-  const lowest = (hits: Entry[]): Judgement => {
+  const lowest = (hits: Entry[], corrected: boolean): Judgement => {
     const best = hits.reduce((a, b) => (b.yards < a.yards ? b : a));
-    return {yards: best.yards, matched: best.name};
+    return {yards: best.yards, matched: best.name, corrected};
   };
 
-  const exact = entries.filter(e => [e.name, ...(e.aliases ?? [])].some(n => squash(n) === input));
-  if (exact.length) return lowest(exact);
+  const exact = entries.filter(e => [e.name, ...(e.aliases ?? [])].some(n => bareSquash(n) === input));
+  if (exact.length) return lowest(exact, false);
 
-  const bySurname = entries.filter(e => squash(surname(e.name)) === input);
-  if (bySurname.length) return lowest(bySurname);
+  if (!typed.includes(' ')) {
+    const bySurname = entries.filter(e => squash(surname(e.name)) === input);
+    if (bySurname.length) return lowest(bySurname, true);
+  }
 
   // Misspellings: allow roughly one slip per six letters, never for very short inputs.
   if (input.length >= 5) {
@@ -128,12 +145,23 @@ export function judge(answer: string, question: number): Judgement {
     let bestDistance = allowed + 1;
     let hits: Entry[] = [];
     for (const entry of entries) {
-      const d = Math.min(...[entry.name, ...(entry.aliases ?? [])].map(n => distance(input, squash(n))), distance(input, squash(surname(entry.name))));
+      const d = Math.min(...[entry.name, ...(entry.aliases ?? [])].map(n => distance(input, bareSquash(n))), distance(input, squash(surname(entry.name))));
       if (d < bestDistance) { bestDistance = d; hits = [entry]; } else if (d === bestDistance && d <= allowed) hits.push(entry);
     }
-    if (hits.length) return lowest(hits);
+    if (hits.length) return lowest(hits, true);
   }
-  return {yards: 0, matched: null};
+  return {yards: 0, matched: null, corrected: false};
+}
+
+/**
+ * A corrected name (a typo or a surname) is not accepted on the first submit.
+ * `pending` is the name already offered; submitting again accepts it.
+ */
+export function confirmCorrection(answer: string, question: number, pending: string | null): {kind: 'miss' | 'confirm' | 'accept'; judgement: Judgement} {
+  const judgement = judge(answer, question);
+  if (!judgement.matched) return {kind: 'miss', judgement};
+  if (judgement.corrected && pending !== judgement.matched) return {kind: 'confirm', judgement};
+  return {kind: 'accept', judgement};
 }
 
 if (import.meta.env?.DEV) {

@@ -3,6 +3,7 @@ import {createPortal} from 'react-dom';
 import './camera.css';
 import {Crowd} from './Crowd';
 import {ReceiverSprite} from './ReceiverSprite';
+import {sameName} from './soloBank';
 import {tierFor} from './tiers';
 
 /** How long the ball is in the air. Short checkdowns are quick; a bomb hangs a little longer; an incompletion is over fast. */
@@ -111,7 +112,7 @@ export function PassCamera({yards,total,question,count,landed,answer,counted,chi
     <div className="camera-call" role="status">
       <small>{landed?`${tier.rarity.toUpperCase()} / ${yards?`+${yards} YARDS`:'NO GAIN'}`:'SOLO DRIVE / SIDELINE FEED'}</small>
       <strong>{landed?tier.call:'BALL IN FLIGHT'}</strong>
-      {landed&&<p className="camera-answer"><span>YOUR ANSWER</span> {answer.trim()?`“${answer.trim()}”`:'NO ANSWER'}{counted&&counted.toLowerCase()!==answer.trim().toLowerCase()&&<em> counted as {counted}</em>}</p>}
+      {landed&&<p className="camera-answer"><span>YOUR ANSWER</span> {answer.trim()?`“${answer.trim()}”`:'NO ANSWER'}{counted&&!sameName(answer, counted)&&<em> counted as {counted}</em>}</p>}
     </div>
     {action && <div className="camera-action">{action}</div>}
   </dialog>,document.body);

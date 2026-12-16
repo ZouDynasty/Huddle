@@ -2,7 +2,7 @@ import {useState, useEffect, useRef, type FormEvent} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowLeft} from 'lucide-react';
 import {Panel} from './GameUI';
-import {soloQuestions, judge, answerKey, pickUnusedAnswer} from './soloBank';
+import {soloQuestions, confirmCorrection, answerKey, pickUnusedAnswer} from './soloBank';
 import {useTeam} from './TeamTheme';
 import {PlayerCircle, seatAngle, type Seat} from './PlayerCircle';
 import {HotPotato} from './HotPotato';
@@ -57,6 +57,7 @@ export function Multiplayer() {
   const [lives, setLives] = useState(() => freshLives(3));
   const [used, setUsed] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<{ok: boolean; text: string} | null>(null);
+  const [suggestion, setSuggestion] = useState<string | null>(null);
   const [passes, setPasses] = useState(0);
   const [victim, setVictim] = useState(0);
   const [lifeFlash, setLifeFlash] = useState<number | null>(null);
@@ -112,6 +113,7 @@ export function Multiplayer() {
     setLifeFlash(popped);
     setRivalTyping('');
     setAnswer('');
+    setSuggestion(null);
     setFeedback(null);
     setLives(current => {
       const remaining = Math.max(0, current[popped] - 1);
@@ -205,6 +207,7 @@ export function Multiplayer() {
     setFuse(rollFuse());
     setBoom(false);
     setAnswer('');
+    setSuggestion(null);
     setRivalTyping('');
     setLifeFlash(null);
     setFeedback(null);
@@ -217,7 +220,7 @@ export function Multiplayer() {
 
   function enter(create: boolean) {
     setHost(create); if (create) setCode('BOWL24');
-    setAnswer(''); setFeedback(null); setPasses(0);
+    setAnswer(''); setSuggestion(null); setFeedback(null); setPasses(0);
     setRivalCount(2);
     setHolder(0); setQuestion(0);
     setElapsed(0); setFuse(rollFuse()); setBoom(false);
@@ -259,16 +262,25 @@ export function Multiplayer() {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!playing || boom || holder !== 0 || !answer.trim()) return;
-    const {matched} = judge(answer, question);
+    const step = confirmCorrection(answer, question, suggestion);
+    const matched = step.judgement.matched;
     if (!matched) {
-      setFeedback({ok: false, text: 'Not a valid answer. Keep trying — the timer does not reset.'});
+      setSuggestion(null);
+      setFeedback({ok: false, text: 'Try again. Answer not found.'});
       return;
     }
     const key = answerKey(matched);
     if (usedRef.current.includes(key)) {
+      setSuggestion(null);
       setFeedback({ok: false, text: 'Already named this round. Try someone else.'});
       return;
     }
+    if (step.kind === 'confirm') {
+      setSuggestion(matched);
+      setFeedback(null);
+      return;
+    }
+    setSuggestion(null);
     setUsed(u => [...u, key]);
     setFeedback({ok: true, text: matched});
     pass(0);
@@ -365,6 +377,7 @@ export function Multiplayer() {
         <span>{yourTurn ? 'YOUR TURN · NAME SOMEONE UNIQUE' : `${names[holder].toUpperCase()} IS UP`}</span>
         {soloQuestions[question]}
       </p>
+      {suggestion && yourTurn && <p className="answer-correct" aria-live="polite" aria-label={`${answer.trim()}, corrected to ${suggestion}`}><span>{answer.trim()}</span><span aria-hidden="true">→</span><b>{suggestion}</b></p>}
       {feedback && <p className={`potato-feedback${feedback.ok ? ' ok' : ''}`} aria-live="polite">{feedback.text}</p>}
       {boom && <p className="potato-feedback" aria-live="assertive">
         {names[victim]} {(lives[victim] ?? 0) <= 0 && dying === victim ? 'is out!' : 'lost a life!'}
@@ -373,7 +386,7 @@ export function Multiplayer() {
         <label htmlFor="mp-answer" className="sr-only">Your answer</label>
         <input id="mp-answer" autoComplete="off" maxLength={200} disabled={!yourTurn} value={answer}
           placeholder={yourTurn ? 'Type a valid NFL name…' : boom ? 'Handing off…' : `Waiting on ${names[holder]}…`}
-          onChange={e => { setAnswer(e.target.value); if (feedback && !feedback.ok) setFeedback(null); }}
+          onChange={e => { setAnswer(e.target.value); setSuggestion(null); if (feedback && !feedback.ok) setFeedback(null); }}
           onKeyDown={e => { if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault(); }}/>
         <button className="arcbtn redbtn" type="submit" disabled={!yourTurn || !answer.trim()}>PASS →</button>
       </div>
