@@ -9,51 +9,51 @@
 [types.season]
 prompt = "Name {article} {who} with {threshold}+ {stat_label} in a single regular season ({start}–{end})."
 coverage = "regular"
-min_answers = 5
+min_answers = 10
 min_answers_solo = 1
 
 [types.team_season]
 prompt = "Name a {team_nick} {who} with {threshold}+ {stat_label} for {team_name} in a single regular season ({start}–{end})."
 coverage = "regular"
 expand_teams = true
-min_answers = 2
+min_answers = 10
 min_answers_solo = 1
 
 [types.career]
 prompt = "Name {article} {who} with {threshold}+ {stat_label} in regular seasons {start}–{end} (not a complete all-time total)."
 coverage = "career"
-min_answers = 3
+min_answers = 10
 min_answers_solo = 1
 
 [types.game]
 prompt = "Name {article} {who} with {threshold}+ {stat_label} in a single regular-season game ({start}–{end})."
 coverage = "regular"
-min_answers = 8
+min_answers = 12
 min_answers_solo = 1
 
 [types.recent_game]
-prompt = "Name {article} {who} responsible for one of the last {n} regular-season games with {threshold}+ {stat_label}."
+prompt = "Name {article} {who} responsible for one of the last {n} regular-season games with {threshold}+ {stat_label} (through {end})."
 coverage = "recent"
 recent_limit = 20
-min_answers = 5
+min_answers = 12
 min_answers_solo = 1
 
 [types.combined_season]
 prompt = "Name {article} {who} with {threshold}+ {stat_label} AND {threshold_2}+ {stat_label_2} in the same regular season ({start}–{end})."
 coverage = "combined_season"
-min_answers = 5
+min_answers = 10
 min_answers_solo = 2
 
 [types.combined_game]
 prompt = "Name {article} {who} with {threshold}+ {stat_label} AND {threshold_2}+ {stat_label_2} in the same regular-season game ({start}–{end})."
 coverage = "combined_game"
-min_answers = 8
+min_answers = 12
 min_answers_solo = 3
 
 [types.season_rank]
 prompt = "Name a top-{n} {stat_label} leader in the {year} regular season."
 coverage = "season_rank"
-min_answers = 8
+min_answers = 12
 min_answers_solo = 8
 
 [types.career_rank]
@@ -65,45 +65,45 @@ min_answers_solo = 10
 [types.specific_season]
 prompt = "Name {article} {who} with {threshold}+ {stat_label} in the {year} regular season."
 coverage = "specific"
-min_answers = 5
+min_answers = 12
 min_answers_solo = 3
 
 [types.repeated]
 prompt = "Name {article} {who} with {count} or more regular seasons of {threshold}+ {stat_label} ({start}–{end})."
 coverage = "repeated"
-min_answers = 5
+min_answers = 10
 min_answers_solo = 3
 
 [types.consecutive]
 prompt = "Name {article} {who} with {streak_phrase} regular seasons of {threshold}+ {stat_label} ({start}–{end})."
 coverage = "consecutive"
-min_answers = 5
+min_answers = 10
 min_answers_solo = 3
 
 [types.team_count]
 prompt = "Name {article} {who} who played for {threshold} or more NFL franchises in regular seasons {start}–{end}."
 coverage = "teams"
-min_answers = 5
+min_answers = 10
 min_answers_solo = 2
 
 [types.team_pair]
 prompt = "Name {article} {who} who played regular-season games for both {teams_label} ({start}–{end}; not necessarily the same season)."
 coverage = "teams"
-min_answers = 2
+min_answers = 10
 min_answers_solo = 1
 
 [types.playoff_game]
 prompt = "Name {article} {who} with {threshold}+ {stat_label} in a playoff game ({start}–{end})."
 coverage = "playoff_game"
 season_type = "POST"
-min_answers = 5
+min_answers = 10
 min_answers_solo = 2
 
 [types.playoff_season]
 prompt = "Name {article} {who} with {threshold}+ {stat_label} in a single postseason ({start}–{end})."
 coverage = "playoff_season"
 season_type = "POST"
-min_answers = 3
+min_answers = 10
 min_answers_solo = 2
 
 [types.super_bowl]
@@ -111,14 +111,14 @@ prompt = "Name {article} {who} with {threshold}+ {stat_label} in a Super Bowl ({
 coverage = "super_bowl"
 season_type = "POST"
 game_type = "SB"
-min_answers = 3
+min_answers = 10
 min_answers_solo = 2
 
 [types.playoff_career]
 prompt = "Name {article} {who} with {threshold}+ {stat_label} across postseason games in {start}–{end} (not an all-time playoff total)."
 coverage = "playoff_career"
 season_type = "POST"
-min_answers = 3
+min_answers = 10
 min_answers_solo = 2
 
 [[questions]]
@@ -134,7 +134,6 @@ type = "season"
 stat = "receptions"
 threshold = 100
 position = "WR"
-min_answers = 8
 
 [[questions]]
 id = "season__rusher_rush_yds_1500"
@@ -149,7 +148,6 @@ type = "season"
 stat = "passing_yards"
 threshold = 5000
 position = "QB"
-min_answers = 3
 
 [[questions]]
 id = "season__qb_pass_tds_40"
@@ -157,7 +155,6 @@ type = "season"
 stat = "passing_tds"
 threshold = 40
 position = "QB"
-min_answers = 3
 
 [[questions]]
 id = "season__def_sacks_15"
@@ -194,7 +191,6 @@ type = "team_season"
 stat = "passing_yards"
 threshold = 4000
 position = "QB"
-min_answers = 1
 
 [[questions]]
 id = "team_season__def_sacks_10"
@@ -209,7 +205,6 @@ type = "career"
 stat = "receiving_yards"
 threshold = 10000
 position = "WR"
-min_answers = 5
 
 [[questions]]
 id = "career__qb_pass_yds_40000"
@@ -331,7 +326,6 @@ position = "defender"
 id = "combined_season__wr_1000_yds_10_td"
 type = "combined_season"
 position = "WR"
-min_answers = 8
 min_answers_solo = 3
 conditions = [
   { stat = "receiving_yards", threshold = 1000 },
@@ -342,7 +336,6 @@ conditions = [
 id = "combined_season__qb_4000_pass_500_rush"
 type = "combined_season"
 position = "QB"
-min_answers = 3
 conditions = [
   { stat = "passing_yards", threshold = 4000 },
   { stat = "rushing_yards", threshold = 500 },
@@ -352,7 +345,6 @@ conditions = [
 id = "combined_season__rb_1000_rush_500_rec"
 type = "combined_season"
 position = "RB"
-min_answers = 3
 conditions = [
   { stat = "rushing_yards", threshold = 1000 },
   { stat = "receiving_yards", threshold = 500 },
@@ -362,7 +354,6 @@ conditions = [
 id = "combined_season__qb_30_td_4000_yds"
 type = "combined_season"
 position = "QB"
-min_answers = 8
 min_answers_solo = 3
 conditions = [
   { stat = "passing_tds", threshold = 30, label = "passing touchdowns" },
@@ -373,7 +364,6 @@ conditions = [
 id = "combined_game__rec_150_yds_2_td"
 type = "combined_game"
 position = "receiver"
-min_answers = 8
 conditions = [
   { stat = "receiving_yards", threshold = 150 },
   { stat = "receiving_tds", threshold = 2, label = "receiving touchdowns" },
@@ -506,7 +496,6 @@ stat = "receiving_yards"
 threshold = 1000
 position = "WR"
 min_qualifying_seasons = 3
-min_answers = 8
 
 [[questions]]
 id = "repeated__qb_5x_4000_pass"
@@ -515,7 +504,6 @@ stat = "passing_yards"
 threshold = 4000
 position = "QB"
 min_qualifying_seasons = 5
-min_answers = 3
 min_answers_solo = 2
 
 [[questions]]
@@ -542,7 +530,6 @@ threshold = 1000
 position = "WR"
 consecutive_seasons = 2
 streak_phrase = "back-to-back"
-min_answers = 8
 
 [[questions]]
 id = "consecutive__rb_1000_rush"
@@ -561,7 +548,6 @@ threshold = 4000
 position = "QB"
 consecutive_seasons = 3
 streak_phrase = "three consecutive"
-min_answers = 3
 min_answers_solo = 2
 
 [[questions]]
@@ -570,7 +556,6 @@ type = "team_count"
 stat = "franchises"
 threshold = 3
 position = "any"
-min_answers = 8
 min_answers_solo = 3
 
 [[questions]]
@@ -579,7 +564,6 @@ type = "team_count"
 stat = "franchises"
 threshold = 4
 position = "any"
-min_answers = 8
 min_answers_solo = 3
 
 [[questions]]
@@ -602,7 +586,6 @@ type = "team_pair"
 position = "any"
 franchises = ["DAL", "PHI"]
 teams_label = "the Cowboys and the Eagles"
-min_answers = 3
 min_answers_solo = 2
 
 [[questions]]
@@ -625,7 +608,6 @@ type = "team_pair"
 position = "QB"
 franchises = ["IND", "DEN"]
 teams_label = "the Colts and the Broncos"
-min_answers = 4
 min_answers_solo = 1
 
 [[questions]]
@@ -635,7 +617,6 @@ position = "WR"
 franchises = ["PIT", "LV"]
 teams_label = "the Steelers and the Raiders"
 prompt = "Name a WR who played regular-season games for both the Steelers and the Raiders ({start}–{end}; Raiders includes Oakland and Las Vegas)."
-min_answers = 4
 min_answers_solo = 1
 
 [[questions]]
@@ -666,7 +647,6 @@ stat = "passing_tds"
 threshold = 4
 position = "QB"
 stat_label = "passing touchdowns"
-min_answers = 3
 
 [[questions]]
 id = "playoff_game__def_sacks_2"

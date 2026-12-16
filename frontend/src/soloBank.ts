@@ -1,11 +1,10 @@
 import {TIERS} from './tiers';
 
 /**
- * Demo question bank for solo mode. Each question accepts many answers, and every answer is filed under
- * the yardage its rarity earns (see tiers.ts): the more obscure the correct answer, the farther the pass.
- * Placeholder content until answer rarity is computed from real data.
+ * Demo question bank still used by multiplayer. Solo plays the scored bank in soloLiveBank.json.
+ * Every answer is filed under the yardage its rarity earns (see tiers.ts).
  */
-type Entry = {name: string; yards: number; aliases?: string[]};
+export type Entry = {name: string; yards: number; aliases?: string[]};
 type Question = {prompt: string; entries: Entry[]};
 
 const tiered = (prompt: string, byYards: Record<number, string[]>, aliases: Record<string, string[]> = {}): Question => ({
@@ -121,11 +120,10 @@ export function pickUnusedAnswer(question: number, usedKeys: readonly string[]):
  * accepted answer, then a close misspelling. A vague answer shared by several people (e.g. "Manning") is
  * given the least generous yardage, so guessing a surname never beats naming the person.
  */
-export function judge(answer: string, question: number): Judgement {
+export function judgeEntries(answer: string, entries: readonly Entry[]): Judgement {
   const typed = stripSuffix(answer);
   const input = typed.replace(/ /g, '');
   if (input.length < 2) return {yards: 0, matched: null, corrected: false};
-  const entries = bank[question].entries;
   const lowest = (hits: Entry[], corrected: boolean): Judgement => {
     const best = hits.reduce((a, b) => (b.yards < a.yards ? b : a));
     return {yards: best.yards, matched: best.name, corrected};
@@ -153,15 +151,23 @@ export function judge(answer: string, question: number): Judgement {
   return {yards: 0, matched: null, corrected: false};
 }
 
+export function judge(answer: string, question: number): Judgement {
+  return judgeEntries(answer, bank[question].entries);
+}
+
 /**
  * A corrected name (a typo or a surname) is not accepted on the first submit.
  * `pending` is the name already offered; submitting again accepts it.
  */
-export function confirmCorrection(answer: string, question: number, pending: string | null): {kind: 'miss' | 'confirm' | 'accept'; judgement: Judgement} {
-  const judgement = judge(answer, question);
+export function confirmEntries(answer: string, entries: readonly Entry[], pending: string | null): {kind: 'miss' | 'confirm' | 'accept'; judgement: Judgement} {
+  const judgement = judgeEntries(answer, entries);
   if (!judgement.matched) return {kind: 'miss', judgement};
   if (judgement.corrected && pending !== judgement.matched) return {kind: 'confirm', judgement};
   return {kind: 'accept', judgement};
+}
+
+export function confirmCorrection(answer: string, question: number, pending: string | null): {kind: 'miss' | 'confirm' | 'accept'; judgement: Judgement} {
+  return confirmEntries(answer, bank[question].entries, pending);
 }
 
 if (import.meta.env?.DEV) {

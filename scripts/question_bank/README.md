@@ -87,6 +87,10 @@ pytest scripts/question_bank/tests/test_templates_unit.py
 DATABASE_URL=… pytest scripts/question_bank/tests/test_db_integration.py
 ```
 
+## Rarity
+
+Eligible answers are scored offline by `scripts/ranking/`. Thresholds in this file are not changed by that pipeline. See `scripts/ranking/README.md`.
+
 ## Schema
 
 See `database/migrations/002_question_bank.sql`:

@@ -1,0 +1,276 @@
+# Rarity scoring. Weights, anchors, and thresholds are read from this file.
+# Changing them does not require another Wikipedia fetch.
+#
+#   python scripts/ranking/rank.py validate
+#   python scripts/ranking/rank.py score --question season__wr_rec_yds_1500 --dry-run
+#
+# Bump version before a recalibration you want to keep beside the previous scores.
+
+[ranking]
+version = "v1"
+enabled = true
+
+[weights]
+popularity = 0.60
+association = 0.40
+
+[wikipedia]
+project = "en.wikipedia.org"
+access = "all-access"
+agent = "user"
+granularity = "monthly"
+lookback_months = 60
+aggregation = "median"
+requests_per_second = 1.0
+max_retries = 5
+cache_enabled = true
+batch_size = 40
+max_failure_fraction = 0.25
+pageviews_endpoint = "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article"
+sparql_endpoint = "https://query.wikidata.org/sparql"
+search_endpoint = "https://www.wikidata.org/w/api.php"
+
+[identity]
+pfr_property = "P3561"
+football_occupation = "Q19204627"
+disambiguation_item = "Q4167410"
+require_birth_precision = "day"
+birth_precision_day = 11
+search_limit = 8
+suffixes = ["jr", "junior", "sr", "senior", "ii", "iii", "iv", "v"]
+
+[popularity]
+transformation = "log1p"
+normalization = "global_fixed"
+min_observed_months = 12
+
+# Initial anchors, not a measured fit. `calibrate` replaces them from the
+# verified player population and stores the result with this scoring version.
+[popularity.anchors]
+low_monthly_views = 200
+high_monthly_views = 400000
+low_percentile = 0.05
+high_percentile = 0.95
+min_population = 50
+
+# Used when pageview history is missing or too short. These are not zero:
+# a missing article must not become a Hail Mary by itself.
+[popularity.fallback]
+insufficient_history = 0.50
+no_article = 0.50
+ambiguous = 0.50
+fetch_failed = 0.50
+not_cached = 0.50
+
+[tiers]
+hail_mary_max_obviousness = 0.25
+deep_shot_max_obviousness = 0.45
+slant_max_obviousness = 0.70
+
+[yards]
+touchdown = 100
+hail_mary = 85
+deep_shot = 60
+slant = 30
+checkdown = 10
+incomplete = 0
+
+[touchdown]
+manual_only = true
+
+[llm]
+enabled = false
+
+[reporting]
+top_n = 10
+bottom_n = 10
+
+[reporting.outliers]
+high_popularity = 0.80
+low_association = 0.25
+
+[association.fallback]
+score = 0.40
+
+# Absolute stat levels at which the matching component saturates.
+# Initial heuristics for calibration, not official NFL records.
+[benchmarks.season]
+receiving_yards = 1600
+receptions = 120
+rushing_yards = 1800
+rushing_tds = 16
+passing_yards = 5000
+passing_tds = 40
+def_sacks = 16
+def_interceptions = 8
+scoring_tds = 16
+
+[benchmarks.career]
+receiving_yards = 14000
+receptions = 1000
+rushing_yards = 12000
+rushing_tds = 100
+passing_yards = 50000
+passing_tds = 350
+def_sacks = 120
+def_interceptions = 40
+scoring_tds = 100
+
+[benchmarks.game]
+receiving_yards = 250
+receptions = 15
+rushing_yards = 250
+rushing_tds = 4
+passing_yards = 450
+passing_tds = 5
+def_sacks = 4
+def_interceptions = 3
+scoring_tds = 4
+
+[benchmarks.playoff]
+receiving_yards = 800
+rushing_yards = 600
+passing_yards = 2500
+passing_tds = 20
+def_sacks = 8
+def_interceptions = 5
+scoring_tds = 10
+
+[association.season.weights]
+qualifying_count = 0.55
+best_margin = 0.45
+
+[association.season.saturation]
+qualifying_count = 5
+best_margin = 0.50
+
+[association.team_season.weights]
+qualifying_count = 0.35
+best_margin = 0.25
+team_share = 0.40
+
+[association.team_season.saturation]
+qualifying_count = 4
+best_margin = 0.50
+team_share = 0.70
+
+[association.career.weights]
+career_total = 0.70
+season_span = 0.30
+
+[association.career.saturation]
+career_total = 1.0
+season_span = 10
+
+[association.game.weights]
+qualifying_count = 0.45
+best_margin = 0.55
+
+[association.game.saturation]
+qualifying_count = 3
+best_margin = 0.50
+
+[association.recent_game.weights]
+appearances = 0.40
+recency = 0.60
+
+[association.recent_game.saturation]
+appearances = 3
+recency = 4
+
+[association.combined_season.weights]
+qualifying_count = 0.45
+combined_strength = 0.55
+
+[association.combined_season.saturation]
+qualifying_count = 3
+combined_strength = 1.0
+
+[association.combined_game.weights]
+qualifying_count = 0.45
+combined_strength = 0.55
+
+[association.combined_game.saturation]
+qualifying_count = 3
+combined_strength = 1.0
+
+[association.season_rank.weights]
+rank = 1.0
+
+[association.season_rank.saturation]
+rank = 20
+
+[association.career_rank.weights]
+rank = 1.0
+
+[association.career_rank.saturation]
+rank = 20
+
+[association.specific_season.weights]
+best_margin = 1.0
+
+[association.specific_season.saturation]
+best_margin = 0.50
+
+[association.repeated.weights]
+extra_seasons = 0.60
+best_margin = 0.40
+
+[association.repeated.saturation]
+extra_seasons = 4
+best_margin = 0.50
+
+[association.consecutive.weights]
+extra_streak = 0.45
+qualifying_streaks = 0.25
+best_margin = 0.30
+
+[association.consecutive.saturation]
+extra_streak = 3
+qualifying_streaks = 2
+best_margin = 0.50
+
+[association.team_count.weights]
+franchises = 1.0
+
+[association.team_count.saturation]
+franchises = 8
+
+[association.team_pair.weights]
+shorter_stint = 0.65
+shorter_share = 0.35
+
+[association.team_pair.saturation]
+shorter_stint = 3
+shorter_share = 0.25
+
+[association.playoff_game.weights]
+qualifying_count = 0.45
+best_margin = 0.40
+super_bowl = 0.15
+
+[association.playoff_game.saturation]
+qualifying_count = 3
+best_margin = 0.50
+
+[association.playoff_season.weights]
+qualifying_count = 0.50
+best_margin = 0.50
+
+[association.playoff_season.saturation]
+qualifying_count = 3
+best_margin = 0.50
+
+[association.playoff_career.weights]
+career_total = 1.0
+
+[association.playoff_career.saturation]
+career_total = 1.0
+
+[association.super_bowl.weights]
+qualifying_count = 0.40
+best_margin = 0.60
+
+[association.super_bowl.saturation]
+qualifying_count = 2
+best_margin = 0.50

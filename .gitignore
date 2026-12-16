@@ -38,6 +38,7 @@ __pycache__/
 # generated NFL datasets (re-create with scripts/nfl_data/download.py + transform.py)
 data/raw/*
 data/processed/*
+data/ranking/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 *.parquet
