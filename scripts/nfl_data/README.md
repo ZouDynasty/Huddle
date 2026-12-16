@@ -42,10 +42,15 @@ python scripts/nfl_data/validate.py                  # must end with "0 failed"
 python scripts/nfl_data/download.py --all
 python scripts/nfl_data/import_db.py --all --batch-size 5
 python scripts/nfl_data/validate.py --all --report data/processed/validation_report.md
+
+# 5. (Optional) Rebuild the trivia question bank from the imported stats
+python scripts/question_bank/generate.py --migrate \
+  --report data/processed/question_bank_report.md
 ```
 
 Season flags work on every script: `--seasons 2023 2024`, `--start 2010 --end 2015`, `--all`.
 Re-running an import is always safe (see [Idempotent imports](#why-imports-can-be-re-run-safely)).
+After importing new seasons, regenerate the question bank the same way (see [`scripts/question_bank/README.md`](../question_bank/README.md)).
 
 ## Concepts
 
@@ -375,6 +380,8 @@ two players with the same name stay distinct. If you switch to the transaction p
 | `scripts/nfl_data/tests/` | pytest unit + integration tests |
 | `database/migrations/001_initial_schema.sql` | the schema (idempotent; includes RLS + revokes) |
 | `database/queries/example_questions.sql` | the nine example queries |
+| `database/migrations/002_question_bank.sql` | question templates + precomputed answers |
+| `scripts/question_bank/` | generate / inspect / test the trivia answer bank |
 | `data/raw/`, `data/processed/` | generated, gitignored |
 | `requirements.txt`, `.env.example` | dependencies; connection-string template |
 

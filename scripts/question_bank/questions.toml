@@ -1,0 +1,720 @@
+# Question bank. Edit thresholds, ranks, seasons, and eligibility here, then regenerate:
+#   python scripts/question_bank/generate.py
+#
+# Placeholders filled at load: {threshold}, {start}, {end}, {who}, {stat_label}.
+# Left for generation: {year}, {n}, {team_nick}, {team_name}, {team_abbr}.
+# min_answers is the multiplayer cutoff. min_answers_solo is the solo cutoff.
+# Omit either to use the type default.
+
+[types.season]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} in a single regular season ({start}–{end})."
+coverage = "regular"
+min_answers = 5
+min_answers_solo = 1
+
+[types.team_season]
+prompt = "Name a {team_nick} {who} with {threshold}+ {stat_label} for {team_name} in a single regular season ({start}–{end})."
+coverage = "regular"
+expand_teams = true
+min_answers = 2
+min_answers_solo = 1
+
+[types.career]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} in regular seasons {start}–{end} (not a complete all-time total)."
+coverage = "career"
+min_answers = 3
+min_answers_solo = 1
+
+[types.game]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} in a single regular-season game ({start}–{end})."
+coverage = "regular"
+min_answers = 8
+min_answers_solo = 1
+
+[types.recent_game]
+prompt = "Name {article} {who} responsible for one of the last {n} regular-season games with {threshold}+ {stat_label}."
+coverage = "recent"
+recent_limit = 20
+min_answers = 5
+min_answers_solo = 1
+
+[types.combined_season]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} AND {threshold_2}+ {stat_label_2} in the same regular season ({start}–{end})."
+coverage = "combined_season"
+min_answers = 5
+min_answers_solo = 2
+
+[types.combined_game]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} AND {threshold_2}+ {stat_label_2} in the same regular-season game ({start}–{end})."
+coverage = "combined_game"
+min_answers = 8
+min_answers_solo = 3
+
+[types.season_rank]
+prompt = "Name a top-{n} {stat_label} leader in the {year} regular season."
+coverage = "season_rank"
+min_answers = 8
+min_answers_solo = 8
+
+[types.career_rank]
+prompt = "Name a top-{n} {stat_label} leader across regular seasons {start}–{end} (not an all-time NFL ranking)."
+coverage = "career_rank"
+min_answers = 15
+min_answers_solo = 10
+
+[types.specific_season]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} in the {year} regular season."
+coverage = "specific"
+min_answers = 5
+min_answers_solo = 3
+
+[types.repeated]
+prompt = "Name {article} {who} with {count} or more regular seasons of {threshold}+ {stat_label} ({start}–{end})."
+coverage = "repeated"
+min_answers = 5
+min_answers_solo = 3
+
+[types.consecutive]
+prompt = "Name {article} {who} with {streak_phrase} regular seasons of {threshold}+ {stat_label} ({start}–{end})."
+coverage = "consecutive"
+min_answers = 5
+min_answers_solo = 3
+
+[types.team_count]
+prompt = "Name {article} {who} who played for {threshold} or more NFL franchises in regular seasons {start}–{end}."
+coverage = "teams"
+min_answers = 5
+min_answers_solo = 2
+
+[types.team_pair]
+prompt = "Name {article} {who} who played regular-season games for both {teams_label} ({start}–{end}; not necessarily the same season)."
+coverage = "teams"
+min_answers = 2
+min_answers_solo = 1
+
+[types.playoff_game]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} in a playoff game ({start}–{end})."
+coverage = "playoff_game"
+season_type = "POST"
+min_answers = 5
+min_answers_solo = 2
+
+[types.playoff_season]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} in a single postseason ({start}–{end})."
+coverage = "playoff_season"
+season_type = "POST"
+min_answers = 3
+min_answers_solo = 2
+
+[types.super_bowl]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} in a Super Bowl ({start}–{end})."
+coverage = "super_bowl"
+season_type = "POST"
+game_type = "SB"
+min_answers = 3
+min_answers_solo = 2
+
+[types.playoff_career]
+prompt = "Name {article} {who} with {threshold}+ {stat_label} across postseason games in {start}–{end} (not an all-time playoff total)."
+coverage = "playoff_career"
+season_type = "POST"
+min_answers = 3
+min_answers_solo = 2
+
+[[questions]]
+id = "season__wr_rec_yds_1500"
+type = "season"
+stat = "receiving_yards"
+threshold = 1500
+position = "WR"
+
+[[questions]]
+id = "season__wr_receptions_100"
+type = "season"
+stat = "receptions"
+threshold = 100
+position = "WR"
+min_answers = 8
+
+[[questions]]
+id = "season__rusher_rush_yds_1500"
+type = "season"
+stat = "rushing_yards"
+threshold = 1500
+position = "rusher"
+
+[[questions]]
+id = "season__qb_pass_yds_5000"
+type = "season"
+stat = "passing_yards"
+threshold = 5000
+position = "QB"
+min_answers = 3
+
+[[questions]]
+id = "season__qb_pass_tds_40"
+type = "season"
+stat = "passing_tds"
+threshold = 40
+position = "QB"
+min_answers = 3
+
+[[questions]]
+id = "season__def_sacks_15"
+type = "season"
+stat = "def_sacks"
+threshold = 15
+position = "defender"
+
+[[questions]]
+id = "season__def_int_5"
+type = "season"
+stat = "def_interceptions"
+threshold = 5
+position = "defender"
+
+[[questions]]
+id = "team_season__wr_rec_yds_1000"
+type = "team_season"
+stat = "receiving_yards"
+threshold = 1000
+position = "WR"
+who = "receiver"
+
+[[questions]]
+id = "team_season__rusher_rush_yds_1000"
+type = "team_season"
+stat = "rushing_yards"
+threshold = 1000
+position = "rusher"
+
+[[questions]]
+id = "team_season__qb_pass_yds_4000"
+type = "team_season"
+stat = "passing_yards"
+threshold = 4000
+position = "QB"
+min_answers = 1
+
+[[questions]]
+id = "team_season__def_sacks_10"
+type = "team_season"
+stat = "def_sacks"
+threshold = 10
+position = "defender"
+
+[[questions]]
+id = "career__wr_rec_yds_10000"
+type = "career"
+stat = "receiving_yards"
+threshold = 10000
+position = "WR"
+min_answers = 5
+
+[[questions]]
+id = "career__qb_pass_yds_40000"
+type = "career"
+stat = "passing_yards"
+threshold = 40000
+position = "QB"
+
+[[questions]]
+id = "career__rb_rush_yds_10000"
+type = "career"
+stat = "rushing_yards"
+threshold = 10000
+position = "RB"
+
+[[questions]]
+id = "career__def_sacks_100"
+type = "career"
+stat = "def_sacks"
+threshold = 100
+position = "defender"
+
+[[questions]]
+id = "career__def_int_30"
+type = "career"
+stat = "def_interceptions"
+threshold = 30
+position = "defender"
+
+[[questions]]
+id = "game__wr_rec_yds_200"
+type = "game"
+stat = "receiving_yards"
+threshold = 200
+position = "WR"
+
+[[questions]]
+id = "game__wr_rec_tds_3"
+type = "game"
+stat = "receiving_tds"
+threshold = 3
+position = "WR"
+stat_label = "receiving touchdowns"
+
+[[questions]]
+id = "game__rusher_rush_yds_200"
+type = "game"
+stat = "rushing_yards"
+threshold = 200
+position = "rusher"
+
+[[questions]]
+id = "game__qb_pass_tds_5"
+type = "game"
+stat = "passing_tds"
+threshold = 5
+position = "QB"
+stat_label = "passing touchdowns"
+
+[[questions]]
+id = "game__def_sacks_3"
+type = "game"
+stat = "def_sacks"
+threshold = 3
+position = "defender"
+
+[[questions]]
+id = "game__def_int_2"
+type = "game"
+stat = "def_interceptions"
+threshold = 2
+position = "defender"
+
+[[questions]]
+id = "recent_game__wr_rec_yds_200"
+type = "recent_game"
+stat = "receiving_yards"
+threshold = 200
+position = "WR"
+
+[[questions]]
+id = "recent_game__wr_rec_tds_3"
+type = "recent_game"
+stat = "receiving_tds"
+threshold = 3
+position = "WR"
+stat_label = "receiving touchdowns"
+
+[[questions]]
+id = "recent_game__rusher_rush_yds_200"
+type = "recent_game"
+stat = "rushing_yards"
+threshold = 200
+position = "rusher"
+
+[[questions]]
+id = "recent_game__qb_pass_tds_5"
+type = "recent_game"
+stat = "passing_tds"
+threshold = 5
+position = "QB"
+stat_label = "passing touchdowns"
+
+[[questions]]
+id = "recent_game__def_sacks_3"
+type = "recent_game"
+stat = "def_sacks"
+threshold = 3
+position = "defender"
+
+[[questions]]
+id = "recent_game__def_int_2"
+type = "recent_game"
+stat = "def_interceptions"
+threshold = 2
+position = "defender"
+
+[[questions]]
+id = "combined_season__wr_1000_yds_10_td"
+type = "combined_season"
+position = "WR"
+min_answers = 8
+min_answers_solo = 3
+conditions = [
+  { stat = "receiving_yards", threshold = 1000 },
+  { stat = "receiving_tds", threshold = 10, label = "receiving touchdowns" },
+]
+
+[[questions]]
+id = "combined_season__qb_4000_pass_500_rush"
+type = "combined_season"
+position = "QB"
+min_answers = 3
+conditions = [
+  { stat = "passing_yards", threshold = 4000 },
+  { stat = "rushing_yards", threshold = 500 },
+]
+
+[[questions]]
+id = "combined_season__rb_1000_rush_500_rec"
+type = "combined_season"
+position = "RB"
+min_answers = 3
+conditions = [
+  { stat = "rushing_yards", threshold = 1000 },
+  { stat = "receiving_yards", threshold = 500 },
+]
+
+[[questions]]
+id = "combined_season__qb_30_td_4000_yds"
+type = "combined_season"
+position = "QB"
+min_answers = 8
+min_answers_solo = 3
+conditions = [
+  { stat = "passing_tds", threshold = 30, label = "passing touchdowns" },
+  { stat = "passing_yards", threshold = 4000 },
+]
+
+[[questions]]
+id = "combined_game__rec_150_yds_2_td"
+type = "combined_game"
+position = "receiver"
+min_answers = 8
+conditions = [
+  { stat = "receiving_yards", threshold = 150 },
+  { stat = "receiving_tds", threshold = 2, label = "receiving touchdowns" },
+]
+
+[[questions]]
+id = "combined_game__qb_300_yds_4_td"
+type = "combined_game"
+position = "QB"
+conditions = [
+  { stat = "passing_yards", threshold = 300 },
+  { stat = "passing_tds", threshold = 4, label = "passing touchdowns" },
+]
+
+[[questions]]
+id = "season_rank__top10_receiving_yards"
+type = "season_rank"
+stat = "receiving_yards"
+rank_n = 10
+position = "any"
+seasons = [2012, 2018, 2023]
+
+[[questions]]
+id = "season_rank__top10_rushing_yards"
+type = "season_rank"
+stat = "rushing_yards"
+rank_n = 10
+position = "any"
+seasons = [2006, 2012, 2018, 2022]
+
+[[questions]]
+id = "season_rank__top10_passing_tds"
+type = "season_rank"
+stat = "passing_tds"
+stat_label = "passing touchdown"
+rank_n = 10
+position = "any"
+seasons = [2013, 2018, 2020]
+
+[[questions]]
+id = "season_rank__top10_def_sacks"
+type = "season_rank"
+stat = "def_sacks"
+stat_label = "sack"
+rank_n = 10
+position = "any"
+seasons = [2014, 2018, 2022]
+
+[[questions]]
+id = "career_rank__top20_receiving_yards"
+type = "career_rank"
+stat = "receiving_yards"
+rank_n = 20
+position = "any"
+
+[[questions]]
+id = "career_rank__top20_passing_yards"
+type = "career_rank"
+stat = "passing_yards"
+rank_n = 20
+position = "any"
+
+[[questions]]
+id = "career_rank__top20_rushing_yards"
+type = "career_rank"
+stat = "rushing_yards"
+rank_n = 20
+position = "any"
+
+[[questions]]
+id = "career_rank__top20_def_sacks"
+type = "career_rank"
+stat = "def_sacks"
+stat_label = "sack"
+rank_n = 20
+position = "any"
+
+[[questions]]
+id = "career_rank__top20_def_interceptions"
+type = "career_rank"
+stat = "def_interceptions"
+stat_label = "interception"
+rank_n = 20
+position = "any"
+
+[[questions]]
+id = "specific_season__wr_rec_yds_1000"
+type = "specific_season"
+stat = "receiving_yards"
+threshold = 1000
+position = "WR"
+seasons = [2015, 2018, 2020, 2023]
+
+[[questions]]
+id = "specific_season__qb_pass_yds_4000"
+type = "specific_season"
+stat = "passing_yards"
+threshold = 4000
+position = "QB"
+seasons = [2011, 2018, 2020, 2024]
+
+[[questions]]
+id = "specific_season__rb_rush_yds_1000"
+type = "specific_season"
+stat = "rushing_yards"
+threshold = 1000
+position = "RB"
+seasons = [2012, 2016, 2020, 2022]
+
+[[questions]]
+id = "specific_season__wr_receptions_100"
+type = "specific_season"
+stat = "receptions"
+threshold = 100
+position = "WR"
+seasons = [2015, 2019, 2023]
+
+[[questions]]
+id = "specific_season__def_sacks_10"
+type = "specific_season"
+stat = "def_sacks"
+threshold = 10
+position = "defender"
+seasons = [2018, 2021, 2023]
+
+[[questions]]
+id = "repeated__wr_3x_1000_rec"
+type = "repeated"
+stat = "receiving_yards"
+threshold = 1000
+position = "WR"
+min_qualifying_seasons = 3
+min_answers = 8
+
+[[questions]]
+id = "repeated__qb_5x_4000_pass"
+type = "repeated"
+stat = "passing_yards"
+threshold = 4000
+position = "QB"
+min_qualifying_seasons = 5
+min_answers = 3
+min_answers_solo = 2
+
+[[questions]]
+id = "repeated__rb_3x_1000_rush"
+type = "repeated"
+stat = "rushing_yards"
+threshold = 1000
+position = "RB"
+min_qualifying_seasons = 3
+
+[[questions]]
+id = "repeated__def_3x_10_sacks"
+type = "repeated"
+stat = "def_sacks"
+threshold = 10
+position = "defender"
+min_qualifying_seasons = 3
+
+[[questions]]
+id = "consecutive__wr_1000_rec"
+type = "consecutive"
+stat = "receiving_yards"
+threshold = 1000
+position = "WR"
+consecutive_seasons = 2
+streak_phrase = "back-to-back"
+min_answers = 8
+
+[[questions]]
+id = "consecutive__rb_1000_rush"
+type = "consecutive"
+stat = "rushing_yards"
+threshold = 1000
+position = "RB"
+consecutive_seasons = 2
+streak_phrase = "back-to-back"
+
+[[questions]]
+id = "consecutive__qb_3x_4000_pass"
+type = "consecutive"
+stat = "passing_yards"
+threshold = 4000
+position = "QB"
+consecutive_seasons = 3
+streak_phrase = "three consecutive"
+min_answers = 3
+min_answers_solo = 2
+
+[[questions]]
+id = "team_count__3"
+type = "team_count"
+stat = "franchises"
+threshold = 3
+position = "any"
+min_answers = 8
+min_answers_solo = 3
+
+[[questions]]
+id = "team_count__4"
+type = "team_count"
+stat = "franchises"
+threshold = 4
+position = "any"
+min_answers = 8
+min_answers_solo = 3
+
+[[questions]]
+id = "team_count__qb_3"
+type = "team_count"
+stat = "franchises"
+threshold = 3
+position = "QB"
+
+[[questions]]
+id = "team_count__wr_4"
+type = "team_count"
+stat = "franchises"
+threshold = 4
+position = "WR"
+
+[[questions]]
+id = "team_pair__dal_phi"
+type = "team_pair"
+position = "any"
+franchises = ["DAL", "PHI"]
+teams_label = "the Cowboys and the Eagles"
+min_answers = 3
+min_answers_solo = 2
+
+[[questions]]
+id = "team_pair__ne_tb"
+type = "team_pair"
+position = "any"
+franchises = ["NE", "TB"]
+teams_label = "the Patriots and the Buccaneers"
+
+[[questions]]
+id = "team_pair__gb_nyj"
+type = "team_pair"
+position = "any"
+franchises = ["GB", "NYJ"]
+teams_label = "the Packers and the Jets"
+
+[[questions]]
+id = "team_pair__qb_ind_den"
+type = "team_pair"
+position = "QB"
+franchises = ["IND", "DEN"]
+teams_label = "the Colts and the Broncos"
+min_answers = 4
+min_answers_solo = 1
+
+[[questions]]
+id = "team_pair__wr_pit_lv"
+type = "team_pair"
+position = "WR"
+franchises = ["PIT", "LV"]
+teams_label = "the Steelers and the Raiders"
+prompt = "Name a WR who played regular-season games for both the Steelers and the Raiders ({start}–{end}; Raiders includes Oakland and Las Vegas)."
+min_answers = 4
+min_answers_solo = 1
+
+[[questions]]
+id = "playoff_game__qb_pass_yds_300"
+type = "playoff_game"
+stat = "passing_yards"
+threshold = 300
+position = "QB"
+
+[[questions]]
+id = "playoff_game__wr_rec_yds_150"
+type = "playoff_game"
+stat = "receiving_yards"
+threshold = 150
+position = "WR"
+
+[[questions]]
+id = "playoff_game__rb_rush_yds_100"
+type = "playoff_game"
+stat = "rushing_yards"
+threshold = 100
+position = "RB"
+
+[[questions]]
+id = "playoff_game__qb_pass_tds_4"
+type = "playoff_game"
+stat = "passing_tds"
+threshold = 4
+position = "QB"
+stat_label = "passing touchdowns"
+min_answers = 3
+
+[[questions]]
+id = "playoff_game__def_sacks_2"
+type = "playoff_game"
+stat = "def_sacks"
+threshold = 2
+position = "defender"
+
+[[questions]]
+id = "playoff_season__qb_pass_yds_1000"
+type = "playoff_season"
+stat = "passing_yards"
+threshold = 1000
+position = "QB"
+
+[[questions]]
+id = "playoff_season__wr_rec_yds_300"
+type = "playoff_season"
+stat = "receiving_yards"
+threshold = 300
+position = "WR"
+
+[[questions]]
+id = "super_bowl__qb_pass_yds_300"
+type = "super_bowl"
+stat = "passing_yards"
+threshold = 300
+position = "QB"
+
+[[questions]]
+id = "super_bowl__wr_rec_yds_100"
+type = "super_bowl"
+stat = "receiving_yards"
+threshold = 100
+position = "WR"
+
+[[questions]]
+id = "super_bowl__scoring_tds_2"
+type = "super_bowl"
+stat = "scoring_tds"
+threshold = 2
+position = "any"
+stat_label = "rushing or receiving touchdowns"
+who = "player"
+
+[[questions]]
+id = "playoff_career__qb_pass_yds_3000"
+type = "playoff_career"
+stat = "passing_yards"
+threshold = 3000
+position = "QB"
