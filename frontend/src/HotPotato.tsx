@@ -1,4 +1,11 @@
-import {memo, useMemo, type CSSProperties} from 'react';
+import {memo, useEffect, useMemo, useRef, useState, type CSSProperties} from 'react';
+
+/** Advance from the current continuous aim to the target seat angle, always clockwise. */
+function clockwiseTo(current: number, target: number) {
+  const cur = ((current % 360) + 360) % 360;
+  const tgt = ((target % 360) + 360) % 360;
+  return current + ((tgt - cur + 360) % 360);
+}
 
 const BALL = [
   '......KKKKKK......',
@@ -20,7 +27,7 @@ const HEAT = [
   {body: '#ff4a1a', shade: '#b41e0e', hi: '#ffe08a', glow: '#ffb02ae0'},
 ];
 
-const SCALE = [1, 1.16, 1.34, 1.55, 1.8];
+const SCALE = [1, 1.05, 1.1, 1.14, 1.18];
 
 const Ball = memo(function Ball({heat}: {heat: number}) {
   const rects = useMemo(() => {
@@ -36,16 +43,24 @@ const debris = Array.from({length: 10}, (_, i) => {
   return {'--dx': `${Math.cos(a) * 130}px`, '--dy': `${Math.sin(a) * 110}px`} as CSSProperties;
 });
 
+/** Football stays upright; only the pointer aims at the current holder. */
 export function HotPotato({heat, angle, exploded, holderName}: {heat: number; angle: number; exploded: boolean; holderName: string}) {
   const {glow} = HEAT[heat];
+  const aimRef = useRef(angle);
+  const [aim, setAim] = useState(angle);
+  useEffect(() => {
+    const next = clockwiseTo(aimRef.current, angle);
+    aimRef.current = next;
+    setAim(next);
+  }, [angle]);
   return <div className="potato" data-heat={heat} data-boom={exploded || undefined}
-    style={{'--potato-scale': SCALE[heat], '--potato-glow': glow} as CSSProperties}
-    role="img" aria-label={exploded ? `The football exploded on ${holderName}` : `${holderName} is holding the football. Heat level ${heat + 1} of 5`}>
+    style={{'--potato-scale': SCALE[heat], '--potato-glow': glow, '--aim': `${aim}deg`} as CSSProperties}
+    role="img" aria-label={exploded ? `The Puffer popped on ${holderName}` : `${holderName} is holding the Puffer. Stage ${heat + 1} of 5`}>
     {exploded ? <div className="potato-boom" aria-hidden="true">
       <span className="boom-flash"/>
       {debris.map((style, i) => <span key={i} className="boom-bit" style={style}/>)}
-      <b className="boom-word">BOOM</b>
-    </div> : <div className="potato-aim" style={{rotate: `${angle}deg`}}>
+      <b className="boom-word">POP</b>
+    </div> : <div className="potato-aim">
       <div className="potato-body">
         <Ball heat={heat}/>
         <span className="spark s1"/><span className="spark s2"/><span className="spark s3"/>
